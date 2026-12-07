@@ -145,22 +145,24 @@
   <section id="install">
     <h2><span class="num">1</span>安装与打开面板</h2>
     <h3>第一步：下载解压</h3>
-    <p>点上方「下载 CadPanel」拿到 ZIP，解压到一个固定目录（比如 <code>D:\CadPanel</code>）。里面有 <code>CadPanelPublish</code> 文件夹，主程序、插件、图库都在里面。</p>
-    <h3>第二步：CAD 里加载主程序</h3>
-    <p>在 AutoCAD 命令行输入 <code>NETLOAD</code>，选 <code>CadPanelPublish\Contents\CadPanel.dll</code>，回车。加载成功命令行会提示。</p>
-    <h3>第三步：打开面板</h3>
-    <p>命令行输入 <code>PCAD</code> 回车，功能面板就出来了（默认停靠在左侧）。以后每次开 CAD 只要输 <code>PCAD</code>。需要在线帮助时输 <code>HOMECAD</code>。</p>
+    <p>点上方「下载 CadPanel」拿到 ZIP，解压到一个固定目录（比如 <code>D:\CadPanel</code>）。里面有 <code>CadPanelPublish</code> 文件夹，主程序、插件、图库都在里面。装好以后别删这个文件夹，也别单独挪动 <code>Contents\CadPanel.dll</code>，CAD 启动时要按这个路径自动加载。</p>
+    <h3>第二步：双击安装</h3>
+    <p>进入 <code>CadPanelPublish</code> 文件夹，双击 <code>Setup.bat</code>。黑窗口里输入 <b>1</b> 回车（安装）。脚本会检查 .NET 4.8、自动扫描本机装过的 AutoCAD，并把 CadPanel 注册成 CAD 启动时自动加载；看到 <code>Install complete!</code> 就成了。</p>
+    <p>如果提示 <code>[WARN] Not running as admin</code>，而你的 CAD 是给所有用户安装的，关掉窗口后<b>右键 Setup.bat → 以管理员身份运行</b>，再输 1 装一次。若提示没找到 AutoCAD，先把要装的 CAD 版本启动一次，再双击 Setup.bat 重来。结果会写进 <code>Setup_Log.txt</code>。</p>
+    <h3>第三步：重启 CAD，打开面板</h3>
+    <p>重启 AutoCAD 后，菜单栏会出现 <code>CadPanel</code>。点 <b>主面板</b>，或命令行输 <code>PCAD</code> 回车，功能面板就出来了（默认停靠在左侧）。需要在线帮助时点 <b>使用帮助</b>，或输 <code>HOMECAD</code>。</p>
     <div class="figure">
       <div class="win">
-        <div class="bar"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span> AutoCAD · 命令行</div>
+        <div class="bar"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span> Setup.bat · 双击安装</div>
         <div class="body" style="font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#334155">
-          命令: <b style="color:#006be6">NETLOAD</b> ↵<br>
-          命令: <b style="color:#006be6">PCAD</b> ↵　<span style="color:#059669">← 面板出现在左侧</span>
+          Select (1/2): <b style="color:#006be6">1</b> ↵<br>
+          <span style="color:#059669">Install complete! (N registrations)</span><br>
+          重启 AutoCAD → 命令行: <b style="color:#006be6">PCAD</b> ↵　<span style="color:#059669">← 面板出现在左侧</span>
         </div>
       </div>
-      <div class="cap">图 1-1　输入两条命令即可打开面板</div>
+      <div class="cap">图 1-1　双击 Setup.bat 输 1 安装，重启 CAD 后输 PCAD 打开面板</div>
     </div>
-    <div class="note"><b>提示：</b>命令行输 <code>APPLOAD</code> 把主程序加进启动组，以后开 CAD 自动加载，连 NETLOAD 都省了。</div>
+    <div class="note"><b>说明：</b><code>NETLOAD</code> / <code>APPLOAD</code> 只是临时手动加载，不是正常安装方式。按上面双击装好后，以后开 CAD 自动加载，不用再输这些命令。要卸载时再双击 <code>Setup.bat</code>，输 <b>2</b> 回车即可（只删注册，不删文件）。</div>
   </section>
 
   <!-- ② 面板 -->
@@ -341,7 +343,9 @@
     <h3>点了磁贴没反应？</h3>
     <p>多半是旧版插件还在 CAD 内存里。<b>关掉 CAD 重开</b>，重新加载新版 dll 再点。改过 dll 不重启CAD，加载的还是旧界面。</p>
     <h3>插件命令输进去没反应？</h3>
-    <p>检查插件有没有 NETLOAD 成功；命令名看磁贴括号里的字母（如批量打印是 <code>BPPDF</code>）。</p>
+    <p>插件不用手动 NETLOAD：在面板里点一下对应磁贴就会加载。命令名看磁贴括号里的字母（如批量打印是 <code>BPPDF</code>）。如果连主程序菜单/面板都没出来，先检查 <code>Setup_Log.txt</code> 里是不是 <code>Install complete</code>，或重启 CAD 后输 <code>PCAD</code> 验证。</p>
+    <h3>双击 Setup.bat 说没找到 AutoCAD？</h3>
+    <p>先把要安装的那个 CAD 版本启动一次，让它写注册表，再双击 Setup.bat 重来。如果 CAD 是给所有用户安装的，还要右键 Setup.bat → 以管理员身份运行。</p>
     <h3>改了 dll 提示文件被占用 / MSB3027？</h3>
     <p>CAD 正加载着这个 dll 会锁文件。关 CAD 再编译；编译后核对发布目录 dll 的时间戳，确认真的替换进去了。</p>
     <h3>批量打印出了几百页垃圾 PDF？</h3>
