@@ -46,6 +46,7 @@
     .note{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:#78350f}
     .note b{color:#92400e}
     .ok{background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:#065f46}
+    .tree{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:12px 0;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#334155;line-height:1.9;white-space:pre-wrap;word-break:break-all}
 
     /* 界面示意图 */
     .figure{background:#fafbfc;border:1px dashed #cbd5e1;border-radius:12px;padding:16px;margin:14px 0}
@@ -151,6 +152,17 @@
     <p>如果提示 <code>[WARN] Not running as admin</code>，而你的 CAD 是给所有用户安装的，关掉窗口后<b>右键 Setup.bat → 以管理员身份运行</b>，再输 1 装一次。若提示没找到 AutoCAD，先把要装的 CAD 版本启动一次，再双击 Setup.bat 重来。结果会写进 <code>Setup_Log.txt</code>。</p>
     <h3>第三步：重启 CAD，打开面板</h3>
     <p>重启 AutoCAD 后，菜单栏会出现 <code>CadPanel</code>。点 <b>主面板</b>，或命令行输 <code>PCAD</code> 回车，功能面板就出来了（默认停靠在左侧）。需要在线帮助时点 <b>使用帮助</b>，或输 <code>HOMECAD</code>。</p>
+    <h3>第四步：插件放哪、图库放哪、说明在哪</h3>
+    <p>解压出来的 <code>CadPanelPublish</code> 就是全部内容。<b>不要只拷走 CadPanel.dll</b>，面板靠主程序所在的相对路径去找插件和图库。目录长这样（路径只是举例，按你实际解压的位置找）：</p>
+    <div class="tree">D:\CadPanel\CadPanelPublish\
+├─ Setup.bat          ← 双击安装 / 卸载
+├─ Setup_Log.txt      ← 安装结果
+├─ Contents\          ← 主程序和 MCP，别动、别单独挪
+├─ Plugins\           ← 你的插件放这里；插件使用说明.txt 就在这个文件夹里
+└─ Blocks\            ← 你的图库 DWG 放这里</div>
+    <p><b>放插件：</b>把 <code>.dll / .lsp / .vlx</code> 等丢进 <code>CadPanelPublish\Plugins</code>，面板「插件」页会自动列出。<b>包里的「插件使用说明.txt」也在这个文件夹里</b>——网页只讲大致规则，想看完整命名和加载说明，必须打开这个文件夹才能看到。</p>
+    <p><b>放图库：</b>把图块 <code>.dwg</code> 丢进 <code>CadPanelPublish\Blocks</code>，面板「图库」页会生成缩略图。图库里右键「打开文件所在位置」可以直接跳到这个文件夹。</p>
+    <div class="note"><b>找不到目录？</b>打开你解压时定的那个根文件夹（比如 <code>D:\CadPanel</code>），进去就是 <code>CadPanelPublish</code>，和 <code>Contents</code> 并排的就是 <code>Plugins</code> 和 <code>Blocks</code>。文件夹名别改，改了面板就找不到插件和图库。</div>
     <div class="figure">
       <div class="win">
         <div class="bar"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span> Setup.bat · 双击安装</div>
@@ -319,7 +331,7 @@
       <tr><td><b>参照路径修复</b> <code>.ps1</code></td><td>外部 PowerShell 工具，<b>不是 CAD 命令</b>。点磁贴会用 PowerShell 打开「AutoCAD XREF 批量路径修复工具」窗口：依次选图纸文件夹、模型文件夹、<code>acad.exe</code>，按需勾递归，点「开始修复」。注意它会<b>关闭同路径正在运行的 CAD</b>、后台启动 AutoCAD、批量改外部参照路径并<b>保存 DWG</b>，先备份图纸。</td></tr>
       <tr><td><b>插件使用说明.txt</b></td><td>包内自带的说明文件，讲支持哪些格式、文件名怎么取命令。自己往 <code>Plugins</code> 文件夹放第三方插件时按这个规则命名。</td></tr>
     </table>
-    <div class="note"><b>自己加插件：</b>把第三方插件放进 <code>Plugins</code> 文件夹，面板会自动列出。文件名括号里写命令，如 <code>某某命令(ABC).dll</code>；点磁贴只负责加载，加载后怎么用看原作者文档，CadPanel 不改它的行为。</div>
+    <div class="note"><b>自己加插件：</b>把第三方插件放进 <code>CadPanelPublish\Plugins</code>（和 <code>插件使用说明.txt</code> 同一个文件夹），面板会自动列出。文件名括号里写命令，如 <code>某某命令(ABC).dll</code>；点磁贴只负责加载，加载后怎么用看原作者文档，CadPanel 不改它的行为。</div>
   </section>
 
   <!-- ⑦ 套材 -->
