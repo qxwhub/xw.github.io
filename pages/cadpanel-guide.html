@@ -310,6 +310,16 @@
       <tr><td><b>OLE 转表格</b> <code>OLE2TABLE</code></td><td>把嵌入的 Excel OLE 表格换成 CAD 原生表格，数据 1:1 写入。转换会删除原 OLE，完成后记得 Ctrl+S 保存。</td></tr>
       <tr><td><b>房间区域识别</b></td><td>点一根完成面线段，自动匹配同图层 / 同颜色 / 同线型的线段并生成封闭区域轮廓，原图零修改。</td></tr>
     </table>
+    <h3>附带的第三方插件（不是我们开发的）</h3>
+    <p>下面几个是随包附带的现成工具，CadPanel 只负责<b>加载</b>，功能、命令和会不会改图都由原作者决定。点磁贴不等于我们已经替你验证过，改图前先备份。</p>
+    <table>
+      <tr><th>文件</th><th>怎么用</th></tr>
+      <tr><td><b>贱人工具箱</b> <code>(y).VLX</code></td><td>编译型 AutoLISP 工具箱合集。点面板磁贴只是把它 <code>load</code> 进 CAD；加载后命令行输 <code>Y</code> 调出它的菜单，里面各功能按原工具箱自己的提示用。</td></tr>
+      <tr><td><b>Z 轴归零</b> <code>(flt).lsp</code></td><td>经典 FLATTEN.LSP（Mark Middlebrook 原作，邱枫汉化）。点磁贴加载后自动执行 <code>FLT</code>：问「是否继续」时输 <code>Y</code>，再选对象（直接回车＝全图），把选中对象的 Z 坐标和厚度归零。处理完会报数量，不满意输 <code>U</code> 撤销。块内部嵌套的对象不处理。</td></tr>
+      <tr><td><b>参照路径修复</b> <code>.ps1</code></td><td>外部 PowerShell 工具，<b>不是 CAD 命令</b>。点磁贴会用 PowerShell 打开「AutoCAD XREF 批量路径修复工具」窗口：依次选图纸文件夹、模型文件夹、<code>acad.exe</code>，按需勾递归，点「开始修复」。注意它会<b>关闭同路径正在运行的 CAD</b>、后台启动 AutoCAD、批量改外部参照路径并<b>保存 DWG</b>，先备份图纸。</td></tr>
+      <tr><td><b>插件使用说明.txt</b></td><td>包内自带的说明文件，讲支持哪些格式、文件名怎么取命令。自己往 <code>Plugins</code> 文件夹放第三方插件时按这个规则命名。</td></tr>
+    </table>
+    <div class="note"><b>自己加插件：</b>把第三方插件放进 <code>Plugins</code> 文件夹，面板会自动列出。文件名括号里写命令，如 <code>某某命令(ABC).dll</code>；点磁贴只负责加载，加载后怎么用看原作者文档，CadPanel 不改它的行为。</div>
   </section>
 
   <!-- ⑦ 套材 -->
