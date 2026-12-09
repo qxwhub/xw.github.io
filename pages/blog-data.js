@@ -7,7 +7,7 @@ window.BLOG = {
       "date": "2026-08-16",
       "tag": "项目",
       "summary": "一套开源的 AutoCAD 效率工具箱：插件一键加载、DWG 图库、项目文件管理、AI 外部连接，另附批量打印、房间区域识别子插件。",
-      "content": "<div class=\"blog-res\"><div class=\"res-card\"><div class=\"res-head\"><span class=\"res-ico ico-cad\">🛠️</span><div><b>CadPanel</b><em>AutoCAD 增强插件 · ZIP 16 MB · 2026-12-07 更新</em></div></div><p>一套开源的 AutoCAD 效率工具箱：以可停靠的功能面板统一管理「插件一键加载、DWG 图库、项目文件管理、AI 外部连接」四大能力，另附批量打印、房间区域识别子插件。输入命令 <b>PCAD</b> 打开功能面板，<b>HOMECAD</b> 打开在线帮助。</p><p>内置批量打印、表格导入导出、编号、框选统计、布局拷贝、套材排版等十余个实用插件。完整安装与使用步骤见下方图文教程。</p><a class=\"dl-btn\" href=\"cadpanel-guide.html\" rel=\"noopener\" style=\"background:#4f46e5\">📖 详细图文使用教程</a><a class=\"dl-btn\" href=\"../Resources/CadPanelPublish.zip\" rel=\"noopener\">下载 CadPanel</a></div></div>",
+      "content": "<div class=\"blog-res\"><div class=\"res-card\"><div class=\"res-head\"><span class=\"res-ico ico-cad\">🛠️</span><div><b>CadPanel</b><em>AutoCAD 增强插件 · ZIP 16 MB · 2026-12-09 更新</em></div></div><p>一套开源的 AutoCAD 效率工具箱：以可停靠的功能面板统一管理「插件一键加载、DWG 图库、项目文件管理、AI 外部连接」四大能力，另附批量打印、房间区域识别子插件。输入命令 <b>PCAD</b> 打开功能面板，<b>HOMECAD</b> 打开在线帮助。</p><p>内置批量打印、表格导入导出、编号、框选统计、布局拷贝、套材排版等十余个实用插件。完整安装与使用步骤见下方图文教程。</p><a class=\"dl-btn\" href=\"cadpanel-guide.html\" rel=\"noopener\" style=\"background:#4f46e5\">📖 详细图文使用教程</a><a class=\"dl-btn\" href=\"../Resources/CadPanelPublish.zip\" rel=\"noopener\">下载 CadPanel</a></div></div>",
       "top": 1
     },
     {
