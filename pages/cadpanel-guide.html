@@ -34,6 +34,32 @@
     .dl-menu a:hover{background:#eef2ff!important;transform:none!important}
     .dl-menu small{font-size:11px;color:#9ca3af;font-weight:400;line-height:1.5}
 
+    /* 注册激活演示 */
+    .act{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:18px;padding:22px 24px;margin-bottom:20px;box-shadow:0 4px 20px rgba(29,29,31,.05);scroll-margin-top:70px}
+    .act .hd{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+    .act .hd b{font-size:18px;color:#1f2937}
+    .act .hd .st{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fef3c7;color:#b45309}
+    .act .hd .st.on{background:#d1fae5;color:#047857}
+    .act .demo-tag{font-size:11px;color:#9ca3af;background:#f3f4f6;border-radius:6px;padding:2px 8px;margin-left:auto}
+    .act .desc{font-size:13px;color:#6b7280;margin-bottom:16px}
+    .act .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .act .box{background:#f8fafc;border:1px solid #eef0f4;border-radius:12px;padding:14px 16px}
+    .act .box h4{font-size:12px;color:#6b7280;font-weight:700;margin-bottom:10px}
+    .act .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#374151;padding:5px 0}
+    .act .row b{font-size:13px;color:#1f2937}
+    .act .bar{height:7px;border-radius:99px;background:#e5e7eb;overflow:hidden;margin-top:8px}
+    .act .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width .4s}
+    .act .form{display:flex;flex-direction:column;gap:9px}
+    .act .form input{border:1px solid #d1d5db;border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:ui-monospace,Consolas,monospace;outline:none;transition:.15s}
+    .act .form input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+    .act .form button{border:0;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:13.5px;font-weight:700;padding:10px;cursor:pointer;transition:.15s}
+    .act .form button:hover{transform:translateY(-1px)}
+    .act .msg{font-size:12px;min-height:18px;color:#dc2626}
+    .act .msg.ok{color:#059669}
+    .act .foot-note{font-size:11px;color:#9ca3af;margin-top:14px;line-height:1.7}
+    .act .reset{font-size:11px;color:#6b7280;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+    @media(max-width:640px){.act .grid{grid-template-columns:1fr}}
+
     .wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
     .toc{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:16px;padding:16px 20px;margin-bottom:20px;box-shadow:0 4px 20px rgba(29,29,31,.05)}
     .toc b{font-size:14px;color:#1f2937}
@@ -140,6 +166,25 @@
 </div>
 
 <div class="wrap">
+  <div class="act" id="activate">
+    <div class="hd"><b>注册激活</b><span class="st" id="actSt">试用中</span><span class="demo-tag">演示</span></div>
+    <div class="desc">下载后可先试用一段时间、体验部分工具；输入注册码即可解锁全套。下面是界面演示。</div>
+    <div class="grid">
+      <div class="box">
+        <h4>当前授权</h4>
+        <div class="row"><span>授权状态</span><b id="actStatus">试用中</b></div>
+        <div class="row"><span>试用期</span><b id="actTrial">剩余 7 天</b></div>
+        <div class="row"><span>可用工具</span><b id="actTools">3 / 14 个</b></div>
+        <div class="bar"><i id="actBar" style="width:21%"></i></div>
+      </div>
+      <div class="form">
+        <input id="actCode" type="text" placeholder="输入注册码" autocomplete="off" spellcheck="false">
+        <button type="button" onclick="doActivate()">激活全套</button>
+        <div class="msg" id="actMsg"></div>
+      </div>
+    </div>
+    <div class="foot-note">演示注册码：<code>CADPANEL-2026-DEMO</code>　·　状态保存在本机浏览器，<button class="reset" onclick="resetAct()">重置演示</button><br>此为界面演示，真实授权校验需在插件程序内实现。</div>
+  </div>
   <div class="toc">
     <b>目录 · 点标题直接跳</b>
     <div class="links">
@@ -411,6 +456,26 @@ function toggleDl(e){
   if(!was)wrap.classList.add('open');
 }
 document.addEventListener('click',function(){document.querySelectorAll('.dl-wrap').forEach(function(w){w.classList.remove('open')})});
+function renderAct(){
+  var on=localStorage.getItem('cadpanel_act_demo')==='1';
+  document.getElementById('actSt').textContent=on?'已激活':'试用中';
+  document.getElementById('actSt').className='st'+(on?' on':'');
+  document.getElementById('actStatus').textContent=on?'已激活（全套）':'试用中';
+  document.getElementById('actTrial').textContent=on?'无限制':'剩余 7 天';
+  document.getElementById('actTools').textContent=on?'14 / 14 个':'3 / 14 个';
+  document.getElementById('actBar').style.width=on?'100%':'21%';
+}
+function doActivate(){
+  var code=document.getElementById('actCode').value.trim().toUpperCase(), msg=document.getElementById('actMsg');
+  if(code==='CADPANEL-2026-DEMO'){
+    localStorage.setItem('cadpanel_act_demo','1');renderAct();
+    msg.className='msg ok';msg.textContent='激活成功，全套 14 个工具已解锁';
+  }else{
+    msg.className='msg';msg.textContent='注册码无效，演示码：CADPANEL-2026-DEMO';
+  }
+}
+function resetAct(){localStorage.removeItem('cadpanel_act_demo');document.getElementById('actCode').value='';document.getElementById('actMsg').textContent='';renderAct()}
+renderAct();
 </script>
 </body>
 </html>

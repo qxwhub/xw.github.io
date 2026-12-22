@@ -751,7 +751,6 @@ function renderDock() {
   };
   dock.innerHTML =
       '<div class="dock-items" id="dockItems">'
-    + btn('插件商店', 'goPage.call(this)', ' data-u="pages/cadpanel-shop.html"', '#icon-cart')
     + btn('云盘', "window.open('https://navlemon.com/','_blank')", '', '#icon-cloud')
     + btn('工具箱', 'goPage.call(this)', ' data-u="pages/toolbox.html"', '#icon-toolbox')
     + btn('网站', 'toggleShortPanel()', '', '#icon-grid')
