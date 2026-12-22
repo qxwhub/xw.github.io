@@ -766,6 +766,23 @@ function toggleDock() {
 }
 
 // ============================================================
+//  CadPanel 每周续期心跳：用户在主页停留 3 秒以上，
+//  静默向 houduanai.top 上报一次本周访问（绑定码在教程页生成，
+//  同域 localStorage 共享；无绑定码则不上报）。
+// ============================================================
+(function () {
+  var code = localStorage.getItem('ck_bind_code_v1');
+  if (!code) return;
+  setTimeout(function () {
+    fetch('https://houduanai.top/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: code })
+    }).catch(function () {});
+  }, 3000);
+})();
+
+// ============================================================
 //  15. 确认弹窗
 // ============================================================
 function confirmAction(title, msg, cb) {

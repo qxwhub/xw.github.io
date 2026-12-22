@@ -85,6 +85,12 @@
     .buy-dlg .tips{background:#eef2ff;border:1px solid #e0e7ff;border-radius:10px;padding:10px 12px;font-size:12px;color:#4338ca;line-height:1.7}
     .buy-dlg .close{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:20px;line-height:1;color:#9ca3af;cursor:pointer;padding:4px 6px}
     .buy-dlg .close:hover{color:#374151}
+    .act .bind-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;background:linear-gradient(180deg,#fbfcfe,#f5f8fc);border:1px solid #e8edf4;border-radius:11px;padding:9px 12px}
+    .act .bind-bar .bl{font-size:11.5px;font-weight:700;color:#374151;flex-shrink:0}
+    .act .bind-bar code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:800;letter-spacing:1.5px;color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:7px;padding:4px 10px;user-select:all}
+    .act .bind-bar .mini{font-size:11px;line-height:1.4;border:1px solid #d1d5db;background:#fff;color:#4b5563;border-radius:7px;padding:4px 10px;cursor:pointer;transition:background .15s}
+    .act .bind-bar .mini:hover{background:#f3f4f6}
+    .act .bind-bar .bt{font-size:11px;color:#9ca3af;line-height:1.6;flex-basis:100%}
     @media(max-width:640px){.act{padding:20px 16px}.act .grid{grid-template-columns:1fr}.act .desc-row{flex-direction:column;align-items:flex-start}.act .buy-btn{margin-left:0}}
 
     .wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
@@ -217,6 +223,12 @@
         <button type="button" onclick="genCode()">随机生成注册码</button>
         <div class="code-out" id="actGen"></div>
       </div>
+    </div>
+    <div class="bind-bar">
+      <span class="bl">每周续期绑定码</span>
+      <code id="bindCode">----</code>
+      <button type="button" class="mini" onclick="copyBind(this)">复制</button>
+      <span class="bt">粘到 CAD「注册与激活」窗口点「绑定」，一次即可；之后每周打开本站主页待 3 秒，CadPanel 就能一直用。</span>
     </div>
   </div>
   <div class="toc">
@@ -542,6 +554,23 @@ function initOrder(){
   var o=document.getElementById('actOrder');
   if(o&&!o.value)o.value=genOrderNo();
 }
+function getBindCode(){
+  var c=localStorage.getItem('ck_bind_code_v1');
+  if(!c){
+    var b=new Uint8Array(4);(window.crypto||{getRandomValues:function(a){for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);}}).getRandomValues(b);
+    c=Array.prototype.map.call(b,function(x){return ('0'+x.toString(16).toUpperCase()).slice(-2);}).join('');
+    c=c.slice(0,4)+'-'+c.slice(4,8);
+    localStorage.setItem('ck_bind_code_v1',c);
+  }
+  return c;
+}
+function copyBind(btn){
+  var t=getBindCode(),o=btn.textContent;
+  var done=function(){btn.textContent='已复制';setTimeout(function(){btn.textContent=o;},1200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){btn.textContent='复制失败'});}
+  else{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();}
+}
+document.getElementById('bindCode').textContent=getBindCode();
 function genCode(){
   var order=document.getElementById('actOrder').value.trim();
   var m=document.getElementById('actMachineInput').value.trim().toUpperCase().replace(/\s/g,'');
