@@ -18,9 +18,9 @@
     .hero{background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:40px 24px 38px;color:#fff;text-align:center;box-shadow:0 8px 32px rgba(99,102,241,.3)}
     .hero h1{font-size:30px;font-weight:800;letter-spacing:.5px}
     .hero .head-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap}
-    .hero .head-row p{font-size:14px;opacity:.95;margin:0;max-width:620px;line-height:1.7;text-align:left}
+    .hero .head-row p{font-size:14px;opacity:.95;margin:0;line-height:1.7;text-align:left;white-space:nowrap}
     .hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex-shrink:0}
-    @media(max-width:640px){.hero .head-row{flex-direction:column;gap:14px}.hero .head-row p{text-align:center}}
+    @media(max-width:640px){.hero .head-row{flex-direction:column;gap:14px}.hero .head-row p{text-align:center;white-space:normal}}
     .hero .cta a,.hero .cta button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:37px;box-sizing:border-box;line-height:1;font-size:13px;font-weight:600;text-decoration:none;padding:0 18px;border-radius:10px;transition:.15s}
     .hero .cta a.main{background:#fff;color:#4f46e5}
     .hero .cta a.main:hover{transform:translateY(-1px)}
@@ -160,7 +160,7 @@
 <div class="hero">
   <h1>CadPanel 使用教程</h1>
   <div class="head-row">
-    <p>从安装到上手，一篇讲清 AutoCAD 效率面板怎么装、怎么开、每个插件怎么用。全程界面操作，不需要记命令。</p>
+    <p>从安装到上手，讲清 CadPanel 怎么装、怎么开、每个插件怎么用。</p>
     <div class="cta">
       <div class="dl-wrap">
         <button class="dl-main" type="button" onclick="toggleDl(event)">⬇ 下载 CadPanel <span style="font-size:10px">▾</span></button>
