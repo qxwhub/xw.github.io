@@ -155,8 +155,9 @@ body {
 .short-item.add:hover{color:#10b981}
 .corner-dock {
   position:fixed; right:18px; bottom:18px; z-index:6;
-  display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
 }
+.corner-dock button, .corner-dock .dock-items{-webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; outline:none}
 .corner-dock .dock-items{
   display:flex; flex-direction:column; gap:8px;
   max-height:0; opacity:0; transform:translateY(8px); pointer-events:none;
