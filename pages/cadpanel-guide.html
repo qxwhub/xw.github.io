@@ -66,6 +66,20 @@
     .act .code-out .copy-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
     .act .code-out.err{border-color:#fecaca;background:#fef2f2;color:#dc2626;font-size:12.5px}
     @keyframes codePop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .act .buy-btn{margin-left:auto;border:0;border-radius:8px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px;padding:7px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(79,70,229,.28);transition:transform .15s,filter .15s}
+    .act .buy-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .act .buy-btn:active{transform:translateY(0)}
+    .buy-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+    .buy-mask.open{display:flex}
+    .buy-dlg{position:relative;width:100%;max-width:430px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 20px 60px rgba(15,23,42,.28);animation:codePop .2s ease-out}
+    .buy-dlg h3{font-size:17px;font-weight:800;color:#111827;margin:0 0 6px}
+    .buy-dlg .sub{font-size:12.5px;color:#6b7280;line-height:1.7;margin-bottom:14px}
+    .buy-dlg .qr-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    .buy-dlg .qr{height:150px;border:1.5px dashed #cbd5e1;border-radius:12px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#94a3b8;font-size:11.5px}
+    .buy-dlg .qr b{font-size:12px;color:#64748b;font-weight:700}
+    .buy-dlg .tips{background:#eef2ff;border:1px solid #e0e7ff;border-radius:10px;padding:10px 12px;font-size:12px;color:#4338ca;line-height:1.7}
+    .buy-dlg .close{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:20px;line-height:1;color:#9ca3af;cursor:pointer;padding:4px 6px}
+    .buy-dlg .close:hover{color:#374151}
     @media(max-width:640px){.act{padding:20px 16px}.act .grid{grid-template-columns:1fr}}
 
     .wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
@@ -175,7 +189,7 @@
 
 <div class="wrap">
   <div class="act" id="activate">
-    <div class="hd"><b>注册激活</b></div>
+    <div class="hd"><b>注册激活</b><button class="buy-btn" type="button" onclick="openBuy()">购买注册码</button></div>
     <div class="desc">下载后可免费试用 30 天，期间全部工具不限使用；<b>推广阶段凭本机机器码即可生成注册码</b>，粘进软件永久激活。注册码绑定机器码，换电脑需重新生成。</div>
     <div class="grid">
       <div class="box">
@@ -508,6 +522,9 @@ function genOrderNo(){
   return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())
     +'00000000'+String(Math.floor(100000+Math.random()*900000));
 }
+function openBuy(){document.getElementById('buyMask').classList.add('open')}
+function closeBuy(){document.getElementById('buyMask').classList.remove('open')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBuy()});
 function initOrder(){
   var o=document.getElementById('actOrder');
   if(o&&!o.value)o.value=genOrderNo();
@@ -525,5 +542,17 @@ function genCode(){
 }
 initOrder();
 </script>
+<div class="buy-mask" id="buyMask" onclick="if(event.target===this)closeBuy()">
+  <div class="buy-dlg">
+    <button class="close" type="button" onclick="closeBuy()" aria-label="关闭">×</button>
+    <h3>购买注册码</h3>
+    <div class="sub">扫码付款后，把<b>付款订单号</b>和<b>机器码</b>填到页面生成器里，即可生成注册码永久激活。</div>
+    <div class="qr-boxes">
+      <div class="qr"><b>微信收款码</b><span>二维码待放置</span></div>
+      <div class="qr"><b>支付宝收款码</b><span>二维码待放置</span></div>
+    </div>
+    <div class="tips">付款后订单号在微信/支付宝账单详情里，把订单号和机器码填进本页生成器，即可生成注册码。</div>
+  </div>
+</div>
 </body>
 </html>
