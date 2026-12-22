@@ -117,7 +117,7 @@ details p{font-size:12.5px;color:#4b5563;margin:10px 0 2px 23px;line-height:1.9}
       </div>
     </div>
     <div class="r">
-      <div class="price"><div class="lab">全套价格</div><div class="val">见淘宝店铺</div><div class="note">价格与优惠以淘宝商品页为准</div></div>
+      <div class="price"><div class="lab">购买方式</div><div class="val" style="font-size:18px">淘宝店铺</div><div class="note">以商品页说明为准</div></div>
       <button class="btn" onclick="goBuy()">购买全套</button>
       <div class="tip">授权、发货与售后以淘宝商品页说明为准</div>
     </div>
@@ -182,7 +182,7 @@ function renderItems(){
     return '<div class="item">'
       + '<div class="top"><div class="ic">'+p.icon+'</div><div><h4>'+p.name+'</h4><code>'+p.cmd+'</code></div></div>'
       + '<p>'+p.desc+'</p>'
-      + '<div class="foot"><span class="p">价格 <b>见淘宝</b></span><button class="buy" data-i="'+i+'">购买</button></div>'
+      + '<div class="foot"><span class="p">以商品页说明为准</span><button class="buy" data-i="'+i+'">购买</button></div>'
       + '</div>';
   }).join('');
 }
