@@ -755,6 +755,7 @@ function renderDock() {
     + btn('工具箱', 'goPage.call(this)', ' data-u="pages/toolbox.html"', '#icon-toolbox')
     + btn('网站', 'toggleShortPanel()', '', '#icon-grid')
     + btn('发现', 'goPage.call(this)', ' data-u="pages/found.html"', '#icon-lightbulb')
+    + btn('签到', 'toggleCheckin()', '', '#icon-check-circle')
     + btn('设置', 'toggleSettings()', '', '#icon-gear')
     + '</div>'
     + '<button class="dock-toggle" id="dockToggle" title="展开 / 收起" onclick="toggleDock()">'
@@ -763,6 +764,91 @@ function renderDock() {
 function toggleDock() {
   var dock = document.getElementById('cornerDock');
   if (dock) dock.classList.toggle('open');
+}
+
+// ============================================================
+//  每周签到（CadPanel 授权：每周签到满 3 次可用）
+//  接口：GET  https://houduanai.top/checkin?code=XXXX  → {ok,count,required,allowed}
+//        POST https://houduanai.top/checkin  {code}    → {ok,count,required,allowed,already}
+// ============================================================
+var CK_API = 'https://houduanai.top/checkin';
+var CK_KEY = 'ck_bind_code_v1';
+
+function getBindCode() {
+  var c = localStorage.getItem(CK_KEY);
+  if (!c) {
+    var b = new Uint8Array(4);
+    (window.crypto || {getRandomValues:function(a){for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);}}).getRandomValues(b);
+    c = Array.prototype.map.call(b, function(x){ return ('0' + x.toString(16).toUpperCase()).slice(-2); }).join('');
+    c = c.slice(0, 4) + '-' + c.slice(4, 8);
+    localStorage.setItem(CK_KEY, c);
+  }
+  return c;
+}
+function toggleCheckin() {
+  var ov = document.getElementById('checkinOverlay');
+  if (!ov) return;
+  ov.classList.toggle('show');
+  if (ov.classList.contains('show')) renderCheckin();
+}
+function copyBindCode(btn) {
+  var t = getBindCode();
+  var done = function() {
+    if (btn) { var o = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = o; }, 1200); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+  } else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t) {
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function renderCheckin() {
+  var code = getBindCode();
+  document.getElementById('ckCode').textContent = code;
+  var st = document.getElementById('ckStatus'), msg = document.getElementById('ckMsg'), btn = document.getElementById('ckBtn');
+  st.textContent = '读取中…'; st.className = 'ck-status'; msg.textContent = '';
+  fetch(CK_API + '?code=' + encodeURIComponent(code) + '&t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(j) {
+      if (!j || !j.ok) { st.textContent = '读取失败，稍后再试'; st.className = 'ck-status err'; return; }
+      var n = j.count || 0, req = j.required || 3;
+      st.innerHTML = '本周已签到 <b>' + n + '</b> / ' + req + ' 次' + (j.allowed ? ' · <span class="ck-ok">CadPanel 可正常使用</span>' : ' · 还差 <b>' + (req - n) + '</b> 次');
+      st.className = 'ck-status' + (j.allowed ? ' ok' : '');
+      btn.disabled = !!j.checked_today;
+      btn.textContent = j.checked_today ? '今天已签到 ✓' : '签到';
+    })
+    .catch(function() { st.textContent = '网络错误，稍后再试'; st.className = 'ck-status err'; });
+}
+function doCheckin() {
+  var code = getBindCode();
+  var msg = document.getElementById('ckMsg'), btn = document.getElementById('ckBtn');
+  btn.disabled = true;
+  fetch(CK_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: code })
+  }).then(function(r){ return r.json(); })
+    .then(function(j) {
+      if (j && j.ok) {
+        msg.textContent = j.already ? '今天已经签过了，明天再来 😜' : '签到成功！';
+        msg.className = 'ck-msg' + (j.ok ? ' ok' : '');
+        renderCheckin();
+      } else {
+        msg.textContent = (j && j.error) || '签到失败，稍后再试';
+        msg.className = 'ck-msg';
+        btn.disabled = false;
+      }
+    })
+    .catch(function() {
+      msg.textContent = '网络错误，稍后再试';
+      msg.className = 'ck-msg';
+      btn.disabled = false;
+    });
 }
 
 // ============================================================
