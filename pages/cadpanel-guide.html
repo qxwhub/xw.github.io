@@ -26,6 +26,13 @@
     .hero .cta a.main:hover{transform:translateY(-1px)}
     .hero .cta a.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
     .hero .cta a.ghost:hover{background:rgba(255,255,255,.24)}
+    .dl-wrap{position:relative;display:inline-block}
+    .dl-main{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-decoration:none;padding:9px 18px;border:0;border-radius:10px;cursor:pointer;background:#fff;color:#4f46e5;font-family:inherit}
+    .dl-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:220px;background:#fff;border-radius:12px;box-shadow:0 12px 34px rgba(15,23,42,.22);padding:6px;display:none;z-index:50;text-align:left}
+    .dl-wrap.open .dl-menu{display:block}
+    .dl-menu a{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:2px;color:#1f2937!important;text-decoration:none!important;font-size:13px!important;font-weight:600!important;padding:9px 12px!important;border-radius:8px;background:transparent!important;border:0!important}
+    .dl-menu a:hover{background:#eef2ff!important;transform:none!important}
+    .dl-menu small{font-size:11px;color:#9ca3af;font-weight:400;line-height:1.5}
 
     .wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
     .toc{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:16px;padding:16px 20px;margin-bottom:20px;box-shadow:0 4px 20px rgba(29,29,31,.05)}
@@ -95,7 +102,7 @@
     .demo .r:last-child .c{border-bottom:none}
     .demo .c.h{background:#e8f1ff;color:#006be6;font-weight:700;text-align:center}
 
-    .dl-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:#10b981;color:#fff;border-radius:9px;text-decoration:none;font-size:13px;font-weight:600;margin-top:6px}
+    .dl-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:#10b981;color:#fff;border:0;border-radius:9px;text-decoration:none;font-size:13px;font-weight:600;margin-top:6px;cursor:pointer;font-family:inherit}
     .dl-btn:hover{background:#059669;transform:translateY(-1px)}
     .foot{text-align:center;color:#9ca3af;font-size:12px;padding:20px 0}
     @media(max-width:560px){
@@ -121,8 +128,13 @@
   <p>从安装到上手，一篇讲清 AutoCAD 效率面板怎么装、怎么开、每个插件怎么用。全程界面操作，不需要记命令。</p>
   <div class="badges"><span>AutoCAD 2022–2026</span><span>Windows 10 / 11</span><span>14 个插件</span><span>图文详解</span><span>2026-12-11 更新</span></div>
   <div class="cta">
-    <a class="main" href="../Resources/CadPanelSetup.exe">下载安装程序</a>
-    <a class="ghost" href="../Resources/CadPanelPublish.zip">下载解压版（ZIP）</a>
+    <div class="dl-wrap">
+      <button class="dl-main" type="button" onclick="toggleDl(event)">⬇ 下载 CadPanel <span style="font-size:10px">▾</span></button>
+      <div class="dl-menu">
+        <a href="../Resources/CadPanelSetup.exe">安装程序<small>13 MB · 双击一路下一步，推荐</small></a>
+        <a href="../Resources/CadPanelPublish.zip">解压版（ZIP）<small>16 MB · 解压后运行 Setup.bat</small></a>
+      </div>
+    </div>
     <a class="ghost" href="found.html">返回发现页</a>
   </div>
 </div>
@@ -381,10 +393,24 @@
   </section>
 
   <div style="text-align:center;margin-top:26px">
-    <a class="dl-btn" href="../Resources/CadPanelSetup.exe">下载安装程序（13 MB · 2026-12-11 更新）</a>
-    <a class="dl-btn" href="../Resources/CadPanelPublish.zip" style="background:#0f766e">下载解压版（ZIP 16 MB）</a>
+    <div class="dl-wrap">
+      <button class="dl-btn" type="button" onclick="toggleDl(event)">⬇ 下载 CadPanel <span style="font-size:10px">▾</span></button>
+      <div class="dl-menu">
+        <a href="../Resources/CadPanelSetup.exe">安装程序（13 MB · 2026-12-11 更新）<small>双击一路下一步，推荐</small></a>
+        <a href="../Resources/CadPanelPublish.zip">解压版 ZIP（16 MB）<small>解压后运行 Setup.bat</small></a>
+      </div>
+    </div>
   </div>
   <div class="foot">CadPanel · AutoCAD 效率工具箱　|　<a href="found.html" style="color:#9ca3af">返回发现页</a></div>
 </div>
+<script>
+function toggleDl(e){
+  e.stopPropagation();
+  var wrap=e.currentTarget.parentNode, was=wrap.classList.contains('open');
+  document.querySelectorAll('.dl-wrap').forEach(function(w){w.classList.remove('open')});
+  if(!was)wrap.classList.add('open');
+}
+document.addEventListener('click',function(){document.querySelectorAll('.dl-wrap').forEach(function(w){w.classList.remove('open')})});
+</script>
 </body>
 </html>
