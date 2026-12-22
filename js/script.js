@@ -750,11 +750,20 @@ function renderDock() {
       + '<svg class="dock-icon" viewBox="0 0 24 24"><use href="' + icon + '"></use></svg></button>';
   };
   dock.innerHTML =
-    btn('云盘', "window.open('https://navlemon.com/','_blank')", '', '#icon-cloud')
+      '<div class="dock-items" id="dockItems">'
+    + btn('插件商店', 'goPage.call(this)', ' data-u="pages/cadpanel-shop.html"', '#icon-cart')
+    + btn('云盘', "window.open('https://navlemon.com/','_blank')", '', '#icon-cloud')
     + btn('工具箱', 'goPage.call(this)', ' data-u="pages/toolbox.html"', '#icon-toolbox')
     + btn('网站', 'toggleShortPanel()', '', '#icon-grid')
     + btn('发现', 'goPage.call(this)', ' data-u="pages/found.html"', '#icon-lightbulb')
-    + btn('设置', 'toggleSettings()', '', '#icon-gear');
+    + btn('设置', 'toggleSettings()', '', '#icon-gear')
+    + '</div>'
+    + '<button class="dock-toggle" id="dockToggle" title="展开 / 收起" onclick="toggleDock()">'
+    + '<svg class="dock-icon" viewBox="0 0 24 24"><use href="#icon-lemon"></use></svg></button>';
+}
+function toggleDock() {
+  var dock = document.getElementById('cornerDock');
+  if (dock) dock.classList.toggle('open');
 }
 
 // ============================================================
