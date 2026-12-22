@@ -42,9 +42,9 @@
     .act .desc-row .desc{flex:1;min-width:0;font-size:11.5px;color:#6b7280;line-height:1.7;margin:0}
     .act .desc-row .desc b{color:#4f46e5;background:#eef2ff;border:1px solid #e0e7ff;border-radius:5px;padding:1px 6px;font-weight:700}
     .act .grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:10px;align-items:stretch}
-    .act .box{background:linear-gradient(180deg,#fbfcfe,#f5f8fc);border:1px solid #e8edf4;border-radius:11px;padding:10px 12px}
+    .act .box{display:flex;flex-direction:column;background:linear-gradient(180deg,#fbfcfe,#f5f8fc);border:1px solid #e8edf4;border-radius:11px;padding:10px 12px}
     .act .box h4{font-size:11px;color:#6b7280;font-weight:700;letter-spacing:.4px;margin-bottom:5px}
-    .act .flow{display:flex;flex-direction:column;gap:2px}
+    .act .flow{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:6px}
     .act .flow .step{display:flex;align-items:center;gap:7px;font-size:11.5px;line-height:1.35;color:#374151;font-weight:600;background:#fff;border:1px solid #e8edf4;border-radius:8px;padding:6px 9px}
     .act .flow .step .num{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:9.5px;font-weight:800;flex-shrink:0}
     .act .flow .arrow{color:#94a3b8;font-size:9px;text-align:center;line-height:1}
@@ -557,7 +557,7 @@ initOrder();
     <h3>购买注册码</h3>
     <div class="sub">当前为演示阶段，付款流程为<b>模拟</b>：点下方按钮模拟付款成功，会生成一个<b>付款订单号</b>，再把它和机器码填进生成器即可得到注册码。</div>
     <button class="buy-sim" type="button" onclick="simPay()">模拟付款成功</button>
-    <div class="tips">真实收款接入后，这里会显示微信 / 支付宝收款二维码，订单号以支付平台账单为准。</div>
+    <div class="tips">不模拟付款也能一直使用：推广阶段直接用机器码生成注册码即可，模拟付款只是演示流程。<br>真实收款接入后，这里会显示微信 / 支付宝收款二维码，订单号以支付平台账单为准。</div>
   </div>
 </div>
 </body>
