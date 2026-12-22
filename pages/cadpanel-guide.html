@@ -90,6 +90,8 @@
     .act .bind-bar code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:800;letter-spacing:1.5px;color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:7px;padding:4px 10px;user-select:all}
     .act .bind-bar .mini{font-size:11px;line-height:1.4;border:1px solid #d1d5db;background:#fff;color:#4b5563;border-radius:7px;padding:4px 10px;cursor:pointer;transition:background .15s}
     .act .bind-bar .mini:hover{background:#f3f4f6}
+    .act .bind-bar .mini.home{color:#4f46e5;border-color:#c7d2fe;background:#eef2ff;font-weight:700}
+    .act .bind-bar .mini.home:hover{background:#e0e7ff}
     .act .bind-bar .bt{font-size:11px;color:#9ca3af;line-height:1.6;flex-basis:100%}
     @media(max-width:640px){.act{padding:20px 16px}.act .grid{grid-template-columns:1fr}.act .desc-row{flex-direction:column;align-items:flex-start}.act .buy-btn{margin-left:0}}
 
@@ -205,30 +207,12 @@
       <div class="desc">免费试用 <b class="days">30000</b> 天，全部工具不限用，获取验证码即可永久激活</div>
       <button class="buy-btn" type="button" onclick="openBuy()">打赏作者</button>
     </div>
-    <div class="grid">
-      <div class="box">
-        <h4>流程</h4>
-        <div class="flow">
-          <div class="step"><span class="num">1</span>软件里复制机器码</div>
-          <div class="arrow">↓</div>
-          <div class="step"><span class="num">2</span>本页生成注册码</div>
-          <div class="arrow">↓</div>
-          <div class="step"><span class="num">3</span>粘回软件，点「激活全套」</div>
-        </div>
-      </div>
-      <div class="form">
-        <h4><span class="badge">1</span>输入机器码，生成注册码</h4>
-        <input id="actOrder" type="text" readonly tabindex="-1" aria-readonly="true" autocomplete="off" spellcheck="false">
-        <input id="actMachineInput" type="text" placeholder="粘贴机器码（从软件授权窗口复制）" autocomplete="off" spellcheck="false">
-        <button type="button" onclick="genCode()">随机生成注册码</button>
-        <div class="code-out" id="actGen"></div>
-      </div>
-    </div>
     <div class="bind-bar">
       <span class="bl">每周续期绑定码</span>
       <code id="bindCode">----</code>
       <button type="button" class="mini" onclick="copyBind(this)">复制</button>
       <span class="bt">粘到 CAD「注册与激活」窗口点「绑定」，一次即可；之后每周打开本站主页待 3 秒，CadPanel 就能一直用。</span>
+      <button type="button" class="mini home" onclick="window.open('https://qxwhub.github.io/xw.github.io/','_blank')">打开主页 ↗</button>
     </div>
   </div>
   <div class="toc">
@@ -520,40 +504,10 @@ function toggleDl(e){
   if(!was)wrap.classList.add('open');
 }
 document.addEventListener('click',function(){document.querySelectorAll('.dl-wrap').forEach(function(w){w.classList.remove('open')})});
-/* ---- 注册码生成：机器码 → 注册码（推广阶段，粘进软件激活） ---- */
-function actHash(s){
-  var h=5381,i;
-  for(i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}
-  var h2=2166136261;
-  for(i=0;i<s.length;i++){h2^=s.charCodeAt(i);h2=Math.imul(h2,16777619)>>>0}
-  return (h.toString(16)+h2.toString(16)+'00000000').slice(0,8).toUpperCase();
-}
-function copyText(t,btn){
-  function done(){var o=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=o},1200)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){legacyCopy(t,done)})}
-  else legacyCopy(t,done);
-}
-function legacyCopy(t,done){
-  var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
-  document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a);
-}
-function genOrderNo(){
-  var d=new Date(),p=function(n){return (n<10?'0':'')+n};
-  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())
-    +'00000000'+String(Math.floor(100000+Math.random()*900000));
-}
 function openBuy(){document.getElementById('buyMask').classList.add('open')}
-function simPay(){
-  var o=document.getElementById('actOrder');o.value=genOrderNo();
-  closeBuy();
-  var g=document.getElementById('actGen');g.className='code-out';g.textContent='订单号已更新，粘贴机器码后点「随机生成注册码」';
-}
+function simPay(){closeBuy()}
 function closeBuy(){document.getElementById('buyMask').classList.remove('open')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBuy()});
-function initOrder(){
-  var o=document.getElementById('actOrder');
-  if(o&&!o.value)o.value=genOrderNo();
-}
 function getBindCode(){
   var c=localStorage.getItem('ck_bind_code_v1');
   if(!c){
@@ -571,18 +525,6 @@ function copyBind(btn){
   else{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();}
 }
 document.getElementById('bindCode').textContent=getBindCode();
-function genCode(){
-  var order=document.getElementById('actOrder').value.trim();
-  var m=document.getElementById('actMachineInput').value.trim().toUpperCase().replace(/\s/g,'');
-  var g=document.getElementById('actGen');
-  if(!m){g.className='code-out err';g.textContent='请先粘贴机器码（从软件授权窗口复制）';return}
-  if(!/^[0-9A-F]{4}(?:-[0-9A-F]{4}){3}$/.test(m)){g.className='code-out err';g.textContent='机器码格式不对，应形如 XXXX-XXXX-XXXX-XXXX';return}
-  var mh=actHash(m),oh=actHash(order+'|'+m);
-  var code='CADP-'+mh.slice(0,4)+mh.slice(4,8)+'-'+oh.slice(0,4)+'-'+oh.slice(4,8);
-  g.className='code-out has';
-  g.innerHTML='<span class="rl">注册码</span><code>'+code+'</code><button type="button" class="copy-btn" onclick="copyText(\''+code+'\',this)">复制</button>';
-}
-initOrder();
 </script>
 <div class="buy-mask" id="buyMask" onclick="if(event.target===this)closeBuy()">
   <div class="buy-dlg">
