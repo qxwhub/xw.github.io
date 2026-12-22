@@ -35,40 +35,36 @@
     .dl-menu small{font-size:11px;color:#9ca3af;font-weight:400;line-height:1.5}
 
     /* 注册激活演示 */
-    .act{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:18px;padding:22px 24px;margin-bottom:20px;box-shadow:0 4px 20px rgba(29,29,31,.05);scroll-margin-top:70px}
-    .act .hd{display:flex;align-items:center;gap:9px;margin-bottom:6px}
-    .act .hd b{font-size:18px;color:#1f2937}
-    .act .hd .st{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fef3c7;color:#b45309}
-    .act .hd .st.on{background:#d1fae5;color:#047857}
+    .act{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:20px;padding:26px 28px 22px;margin-bottom:20px;box-shadow:0 10px 34px rgba(29,29,31,.07);scroll-margin-top:70px}
+    .act::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#4f46e5,#0ea5e9)}
+    .act .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .act .hd b{font-size:19px;font-weight:800;color:#111827;letter-spacing:.3px}
+    .act .hd .st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:#fef3c7;color:#b45309;box-shadow:inset 0 0 0 1px rgba(245,158,11,.18)}
+    .act .hd .st.on{background:#d1fae5;color:#047857;box-shadow:inset 0 0 0 1px rgba(16,185,129,.25)}
     .act .demo-tag{font-size:11px;color:#9ca3af;background:#f3f4f6;border-radius:6px;padding:2px 8px;margin-left:auto}
-    .act .desc{font-size:13px;color:#6b7280;margin-bottom:16px}
-    .act .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .act .box{background:#f8fafc;border:1px solid #eef0f4;border-radius:12px;padding:14px 16px}
-    .act .box h4{font-size:12px;color:#6b7280;font-weight:700;margin-bottom:10px}
-    .act .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#374151;padding:5px 0}
-    .act .row b{font-size:13px;color:#1f2937}
-    .act .bar{height:7px;border-radius:99px;background:#e5e7eb;overflow:hidden;margin-top:8px}
-    .act .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width .4s}
-    .act .form{display:flex;flex-direction:column;gap:9px}
-    .act .form input{border:1px solid #d1d5db;border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:ui-monospace,Consolas,monospace;outline:none;transition:.15s}
-    .act .form input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
-    .act .form button{border:0;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:13.5px;font-weight:700;padding:10px;cursor:pointer;transition:.15s}
-    .act .form button:hover{transform:translateY(-1px)}
-    .act .msg{font-size:12px;min-height:18px;color:#dc2626}
-    .act .msg.ok{color:#059669}
-    .act .foot-note{font-size:11px;color:#9ca3af;margin-top:14px;line-height:1.7}
+    .act .desc{font-size:13px;color:#6b7280;margin-bottom:18px;line-height:1.8}
+    .act .form{display:flex;flex-direction:column;gap:10px;background:#fbfcfe;border:1px solid #e8edf4;border-radius:14px;padding:16px 18px;max-width:520px}
+    .act .form h4{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#374151;font-weight:700;margin:0}
+    .act .form h4 .badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:11px;font-weight:800;box-shadow:0 2px 6px rgba(79,70,229,.28)}
+    .act .form input{height:42px;border:1px solid #d1d5db;border-radius:10px;padding:0 13px;font-size:13px;font-family:ui-monospace,Consolas,monospace;color:#1f2937;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+    .act .form input::placeholder{color:#9ca3af;font-family:inherit}
+    .act .form input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.14)}
+    .act .form>button{height:44px;border:0;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:14px;font-weight:700;letter-spacing:.5px;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,.28);transition:transform .15s,box-shadow .15s,filter .15s}
+    .act .form>button:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(79,70,229,.34);filter:brightness(1.04)}
+    .act .form>button:active{transform:translateY(0);box-shadow:0 4px 12px rgba(79,70,229,.24)}
+    .act .code-out{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;border:1px dashed #cbd5e1;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#64748b;background:#fff;transition:border-color .2s,background .2s}
+    .act .code-out:empty::before{content:"生成后这里显示注册码，可一键复制";color:#94a3b8;font-size:12px}
+    .act .code-out.has{border-style:solid;border-color:#c7d2fe;background:#eef2ff;animation:codePop .22s ease-out}
+    .act .code-out .rl{font-size:11px;font-weight:700;color:#6366f1;letter-spacing:.5px}
+    .act .code-out code{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:800;color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:7px;padding:4px 9px;letter-spacing:.4px;user-select:all}
+    .act .code-out .copy-btn{margin-left:auto;border:0;border-radius:7px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:12px;font-weight:700;padding:6px 13px;cursor:pointer;box-shadow:0 3px 10px rgba(79,70,229,.26);transition:transform .15s,filter .15s}
+    .act .code-out .copy-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .act .code-out.err{border-color:#fecaca;background:#fef2f2;color:#dc2626;font-size:12.5px}
+    @keyframes codePop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .act .foot-note{font-size:11px;color:#9ca3af;margin-top:16px;line-height:1.8}
     .act .reset{font-size:11px;color:#6b7280;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
-    .act .form h4{font-size:12px;color:#6b7280;font-weight:700;margin:2px 0 0}
-    .act .mach{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #e5e7eb}
-    .act .mach span{font-size:12px;color:#6b7280}
-    .act .mach code{font-size:12px;font-family:ui-monospace,Consolas,monospace;color:#4338ca;background:#eef2ff;border:1px solid #e0e7ff;border-radius:6px;padding:3px 7px;letter-spacing:.5px;user-select:all}
-    .act .mini{font-size:11px;border:1px solid #d1d5db;background:#fff;color:#4b5563;border-radius:6px;padding:3px 8px;cursor:pointer;transition:.15s}
-    .act .mini:hover{background:#f3f4f6}
-    .act .mini.alt{color:#b45309;border-color:#fcd34d}
-    .act .code-out{font-size:12px;min-height:18px;color:#374151;line-height:2}
-    .act .code-out code{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#4338ca;background:#eef2ff;border-radius:5px;padding:2px 6px;user-select:all}
-    .act .code-out.err{color:#dc2626}
-    @media(max-width:640px){.act .grid{grid-template-columns:1fr}}
+    .act .reset:hover{color:#4f46e5}
+    @media(max-width:640px){.act{padding:20px 16px}}
 
     .wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
     .toc{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:16px;padding:16px 20px;margin-bottom:20px;box-shadow:0 4px 20px rgba(29,29,31,.05)}
@@ -177,26 +173,15 @@
 
 <div class="wrap">
   <div class="act" id="activate">
-    <div class="hd"><b>注册激活</b><span class="st" id="actSt">试用中</span><span class="demo-tag">演示</span></div>
-    <div class="desc">下载后可免费试用 30 天，期间全部工具不限使用；到期后付款获取注册码，粘进软件即可永久激活。注册码绑定机器码，换电脑需重新生成。在下面填订单号和机器码即可生成注册码。</div>
-    <div class="grid">
-      <div class="box">
-        <h4>当前授权</h4>
-        <div class="row"><span>授权状态</span><b id="actStatus">试用中</b></div>
-        <div class="row"><span>试用期限</span><b id="actTrial">30 天（全部工具可用）</b></div>
-        <div class="row"><span>可用工具</span><b id="actTools">14 / 14 个（不限）</b></div>
-        <div class="bar"><i id="actBar" style="width:100%"></i></div>
-        <div class="mach"><span>流程</span><code>复制机器码 → 付款 → 生成注册码 → 粘进软件激活</code></div>
-      </div>
-      <div class="form">
-        <h4>输入订单号和机器码，生成注册码</h4>
-        <input id="actOrder" type="text" placeholder="输入付款订单号" autocomplete="off" spellcheck="false">
-        <input id="actMachineInput" type="text" placeholder="输入机器码（从软件复制）" autocomplete="off" spellcheck="false">
-        <button type="button" onclick="genCode()">生成注册码</button>
-        <div class="code-out" id="actGen"></div>
-      </div>
+    <div class="hd"><b>注册激活</b><span class="demo-tag">演示</span></div>
+    <div class="desc">下载后可免费试用 30 天，期间全部工具不限使用；<b>推广阶段凭本机机器码即可生成注册码</b>，粘进软件永久激活。注册码绑定机器码，换电脑需重新生成。</div>
+    <div class="form">
+      <h4><span class="badge">1</span>输入机器码，生成注册码</h4>
+      <input id="actMachineInput" type="text" placeholder="粘贴机器码（从软件授权窗口复制）" autocomplete="off" spellcheck="false">
+      <button type="button" onclick="genCode()">生成注册码</button>
+      <div class="code-out" id="actGen"></div>
     </div>
-    <div class="foot-note">把生成的注册码复制，粘进软件「授权与激活」窗口的输入框，点「激活全套」。换电脑后机器码变了，注册码失效，需重新生成。<br><button class="reset" onclick="resetAct()">清空</button>　·　此为界面演示，真实授权校验需在插件程序内实现。</div>
+    <div class="foot-note">把生成的注册码复制，粘进软件「授权与激活」窗口的输入框，点「激活全套」。换电脑后机器码变了，注册码失效，需用新机器码重新生成。<br><button class="reset" onclick="resetAct()">清空</button>　·　推广阶段凭机器码生成，真实授权校验在插件程序内完成。</div>
   </div>
   <div class="toc">
     <b>目录 · 点标题直接跳</b>
@@ -437,18 +422,18 @@
   <!-- ⑨ 试用与激活 -->
   <section id="license">
     <h2><span class="num">9</span>试用与激活</h2>
-    <p>CadPanel 可以<b>免费试用 30 天</b>，试用期内<b>全部工具不限使用</b>，不需要注册码。到期后如需继续使用，购买注册码永久激活即可。</p>
+    <p>CadPanel 可以<b>免费试用 30 天</b>，试用期内<b>全部工具不限使用</b>，不需要注册码。<b>推广阶段凭本机机器码即可生成注册码</b>，粘贴激活后永久使用。</p>
     <h3>怎么知道机器码？</h3>
     <p>点 CAD 顶部菜单栏的「<b>CadPanel → 注册与激活</b>」，窗口里会显示本机机器码（形如 <code>ABCD-EFGH-IJKL-MNOP</code>），点「复制」即可。机器码根据本机硬件生成，每台电脑不一样。</p>
     <h3>注册码怎么获取？</h3>
     <ol>
-      <li>付款后，微信/支付宝账单里会有一个<b>订单号</b>（唯一的那一串数字）。</li>
-      <li>在本页顶部「注册激活」模块填入<b>订单号 + 机器码</b>，点「生成注册码」并复制。</li>
-      <li>在软件「CadPanel → 注册与激活」窗口粘贴注册码，点「激活全套」，提示成功后即为永久授权。</li>
+      <li>打开本页顶部「注册激活」模块（或软件窗口里的「获取注册码」按钮）。</li>
+      <li>把<b>机器码</b>粘贴进去，点「生成注册码」并复制。</li>
+      <li>回到软件「CadPanel → 注册与激活」窗口粘贴注册码，点「激活全套」，提示成功后即为永久授权。</li>
     </ol>
     <h3>换电脑了怎么办？</h3>
-    <p>注册码和机器码绑定，换电脑后机器码变了，旧注册码会失效。把<b>新机器码 + 原订单号</b>再发一次，卖家重新生成注册码即可，不用重复付款。</p>
-    <div class="note"><b>说明：</b>注册码按订单号和机器码生成，格式为 <code>CADP-XXXXXXXX-XXXX-XXXX</code>；真实授权校验在插件程序内完成，与本页面状态无关。</div>
+    <p>注册码和机器码绑定，换电脑后机器码变了，旧注册码会失效。用<b>新机器码</b>重新生成一个注册码即可。</p>
+    <div class="note"><b>说明：</b>推广阶段注册码按机器码生成，格式为 <code>CADP-XXXXXXXX-XXXX-XXXX</code>；真实授权校验在插件程序内完成，与本页面状态无关。</div>
   </section>
 
   <!-- ⑩ FAQ -->
@@ -487,7 +472,7 @@ function toggleDl(e){
   if(!was)wrap.classList.add('open');
 }
 document.addEventListener('click',function(){document.querySelectorAll('.dl-wrap').forEach(function(w){w.classList.remove('open')})});
-/* ---- 注册码生成：订单号 + 机器码 → 注册码（粘进软件激活） ---- */
+/* ---- 注册码生成：机器码 → 注册码（推广阶段，粘进软件激活） ---- */
 function actHash(s){
   var h=5381,i;
   for(i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}
@@ -505,30 +490,19 @@ function legacyCopy(t,done){
   document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a);
 }
 function genCode(){
-  var order=document.getElementById('actOrder').value.trim();
   var m=document.getElementById('actMachineInput').value.trim().toUpperCase().replace(/\s/g,'');
   var g=document.getElementById('actGen');
-  if(!order){g.className='code-out err';g.textContent='请先填写付款订单号';return}
-  if(!m){g.className='code-out err';g.textContent='请先填写机器码（从软件授权窗口复制）';return}
-  var mh=actHash(m),oh=actHash(order+'|'+m);
+  if(!m){g.className='code-out err';g.textContent='请先粘贴机器码（从软件授权窗口复制）';return}
+  if(!/^[0-9A-F]{4}(?:-[0-9A-F]{4}){3}$/.test(m)){g.className='code-out err';g.textContent='机器码格式不对，应形如 XXXX-XXXX-XXXX-XXXX';return}
+  var mh=actHash(m),oh=actHash('PROMO|'+m);
   var code='CADP-'+mh.slice(0,4)+mh.slice(4,8)+'-'+oh.slice(0,4)+'-'+oh.slice(4,8);
-  g.className='code-out';
-  g.innerHTML='注册码：<code>'+code+'</code> <button type="button" class="mini" onclick="copyText(\''+code+'\',this)">复制</button>';
+  g.className='code-out has';
+  g.innerHTML='<span class="rl">注册码</span><code>'+code+'</code><button type="button" class="copy-btn" onclick="copyText(\''+code+'\',this)">复制</button>';
 }
 function resetAct(){
-  document.getElementById('actOrder').value='';
   document.getElementById('actMachineInput').value='';
-  document.getElementById('actGen').textContent='';
+  var g=document.getElementById('actGen');g.className='code-out';g.textContent='';
 }
-function renderAct(){
-  document.getElementById('actSt').textContent='试用中';
-  document.getElementById('actSt').className='st';
-  document.getElementById('actStatus').textContent='试用中';
-  document.getElementById('actTrial').textContent='30 天（全部工具可用）';
-  document.getElementById('actTools').textContent='14 / 14 个（不限）';
-  document.getElementById('actBar').style.width='100%';
-}
-renderAct();
 </script>
 </body>
 </html>
