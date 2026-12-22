@@ -202,17 +202,10 @@
 
 <div class="wrap">
   <div class="act" id="activate">
-    <div class="hd"><b>注册激活</b></div>
+    <div class="hd"><b>每周签到</b></div>
     <div class="desc-row">
-      <div class="desc">免费试用 <b class="days">30000</b> 天，全部工具不限用，获取验证码即可永久激活</div>
+      <div class="desc">免费使用全部工具，无需注册码——每周从 CAD「<b>CadPanel → 注册与激活</b>」窗口点「打开主页」，停留 3 秒即完成本周签到</div>
       <button class="buy-btn" type="button" onclick="openBuy()">打赏作者</button>
-    </div>
-    <div class="bind-bar">
-      <span class="bl">绑定码</span>
-      <code id="bindCode">----</code>
-      <button type="button" class="mini" onclick="copyBind(this)">复制</button>
-      <span class="bt">粘到 CAD「注册与激活」窗口点「绑定」，一次即可；之后每周打开本站主页待 3 秒，CadPanel 就能一直用。</span>
-      <button type="button" class="mini home" onclick="window.open('https://qxwhub.github.io/xw.github.io/','_blank')">打开主页 ↗</button>
     </div>
   </div>
   <div class="toc">
@@ -226,7 +219,7 @@
       <a href="#tools">⑥ 常用插件</a>
       <a href="#nest">⑦ 套材三件套</a>
       <a href="#mcp">⑧ AI 驱动 CAD</a>
-      <a href="#license">⑨ 试用与激活</a>
+      <a href="#license">⑨ 每周签到</a>
       <a href="#faq">⑩ 常见问题</a>
     </div>
   </div>
@@ -453,19 +446,18 @@
 
   <!-- ⑨ 试用与激活 -->
   <section id="license">
-    <h2><span class="num">9</span>试用与激活</h2>
-    <p>CadPanel 可以<b>免费试用 30 天</b>，试用期内<b>全部工具不限使用</b>，不需要注册码。<b>推广阶段凭本机机器码即可生成注册码</b>，粘贴激活后永久使用。</p>
-    <h3>怎么知道机器码？</h3>
-    <p>点 CAD 顶部菜单栏的「<b>CadPanel → 注册与激活</b>」，窗口里会显示本机机器码（形如 <code>ABCD-EFGH-IJKL-MNOP</code>），点「复制」即可。机器码根据本机硬件生成，每台电脑不一样。</p>
-    <h3>注册码怎么获取？</h3>
+    <h2><span class="num">9</span>每周签到</h2>
+    <p>CadPanel <b>全部工具免费使用，不需要注册码</b>。唯一的小要求：每周逛一次我们的主页（停留 3 秒即可），让作者知道你还在用它。</p>
+    <h3>怎么签到？</h3>
     <ol>
-      <li>打开本页顶部「注册激活」模块（或软件窗口里的「获取注册码」按钮）。</li>
-      <li>把<b>机器码</b>粘贴进去，点「生成注册码」并复制。</li>
-      <li>回到软件「CadPanel → 注册与激活」窗口粘贴注册码，点「激活全套」，提示成功后即为永久授权。</li>
+      <li>打开 CAD 顶部菜单「<b>CadPanel → 注册与激活</b>」。</li>
+      <li>点「<b>打开主页 ↗</b>」按钮，浏览器会自动打开我们的主页。</li>
+      <li>停留 <b>3 秒</b>以上就算签到成功，每周一次即可。</li>
     </ol>
-    <h3>换电脑了怎么办？</h3>
-    <p>注册码和机器码绑定，换电脑后机器码变了，旧注册码会失效。用<b>新机器码</b>重新生成一个注册码即可。</p>
-    <div class="note"><b>说明：</b>推广阶段注册码按机器码生成，格式为 <code>CADP-XXXXXXXX-XXXX-XXXX</code>；真实授权校验在插件程序内完成，与本页面状态无关。</div>
+    <h3>忘了签会怎样？</h3>
+    <p>CAD 启动时会自动检查：本周还没签到会<b>弹窗提醒</b>你，功能不受影响，逛完主页点「重新检查」提示即消失。</p>
+    <h3>换了电脑或浏览器？</h3>
+    <p>不用任何操作——再从 CAD 点一次「打开主页」按钮，签到身份会自动带到新浏览器里。</p>
   </section>
 
   <!-- ⑩ FAQ -->
@@ -508,23 +500,6 @@ function openBuy(){document.getElementById('buyMask').classList.add('open')}
 function simPay(){closeBuy()}
 function closeBuy(){document.getElementById('buyMask').classList.remove('open')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBuy()});
-function getBindCode(){
-  var c=localStorage.getItem('ck_bind_code_v1');
-  if(!c){
-    var b=new Uint8Array(4);(window.crypto||{getRandomValues:function(a){for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);}}).getRandomValues(b);
-    c=Array.prototype.map.call(b,function(x){return ('0'+x.toString(16).toUpperCase()).slice(-2);}).join('');
-    c=c.slice(0,4)+'-'+c.slice(4,8);
-    localStorage.setItem('ck_bind_code_v1',c);
-  }
-  return c;
-}
-function copyBind(btn){
-  var t=getBindCode(),o=btn.textContent;
-  var done=function(){btn.textContent='已复制';setTimeout(function(){btn.textContent=o;},1200)};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){btn.textContent='复制失败'});}
-  else{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();}
-}
-document.getElementById('bindCode').textContent=getBindCode();
 </script>
 <div class="buy-mask" id="buyMask" onclick="if(event.target===this)closeBuy()">
   <div class="buy-dlg">

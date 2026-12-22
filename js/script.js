@@ -766,12 +766,19 @@ function toggleDock() {
 }
 
 // ============================================================
-//  CadPanel 每周续期心跳：用户在主页停留 3 秒以上，
-//  静默向 houduanai.top 上报一次本周访问（绑定码在教程页生成，
-//  同域 localStorage 共享；无绑定码则不上报）。
+//  CadPanel 每周签到心跳：用户在主页停留 3 秒以上，
+//  静默向 houduanai.top 上报一次本周访问。
+//  身份码 = 用户机器码前 8 位（CAD「打开主页」按钮经 ?bc= 传入，
+//  存 localStorage；之后浏览器直接打开主页也能续上）。无码则不上报。
 // ============================================================
 (function () {
-  var code = localStorage.getItem('ck_bind_code_v1');
+  // 从 ?bc= 参数接收 CAD 捎来的机器码短码并保存（换浏览器再点一次按钮即可）
+  try {
+    var m = location.search.match(/[?&]bc=([0-9A-Fa-f]{4})-?([0-9A-Fa-f]{4})/);
+    if (m) localStorage.setItem('ck_bind_code_v1', m[1].toUpperCase() + '-' + m[2].toUpperCase());
+  } catch (e) {}
+  var code = null;
+  try { code = localStorage.getItem('ck_bind_code_v1'); } catch (e) {}
   if (!code) return;
   setTimeout(function () {
     fetch('https://houduanai.top/visit', {
