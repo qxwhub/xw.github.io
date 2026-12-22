@@ -76,6 +76,7 @@
     .buy-dlg{position:relative;width:100%;max-width:430px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 20px 60px rgba(15,23,42,.28);animation:codePop .2s ease-out}
     .buy-dlg h3{font-size:17px;font-weight:800;color:#111827;margin:0 0 6px}
     .buy-dlg .sub{font-size:12.5px;color:#6b7280;line-height:1.7;margin-bottom:14px}
+    .buy-dlg .qr-slot{height:150px;border:1.5px dashed #cbd5e1;border-radius:12px;background:#f8fafc;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;margin-bottom:12px}
     .buy-dlg .buy-sim{width:100%;height:40px;border:0;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,.28);margin-bottom:12px;transition:transform .15s,filter .15s}
     .buy-dlg .buy-sim:hover{transform:translateY(-1px);filter:brightness(1.05)}
     .buy-dlg .tips{background:#eef2ff;border:1px solid #e0e7ff;border-radius:10px;padding:10px 12px;font-size:12px;color:#4338ca;line-height:1.7}
@@ -192,8 +193,8 @@
   <div class="act" id="activate">
     <div class="hd"><b>注册激活</b></div>
     <div class="desc-row">
-      <div class="desc">免费试用 30 天，全部工具不限用；<b>推广阶段凭机器码即可生成注册码（短期没有要收费的想法 😜）</b>即可永久激活。</div>
-      <button class="buy-btn" type="button" onclick="openBuy()">购买注册码</button>
+      <div class="desc">免费试用三万天，全部工具不限用，获取验证码即可永久激活</div>
+      <button class="buy-btn" type="button" onclick="openBuy()">打赏作者</button>
     </div>
     <div class="grid">
       <div class="box">
@@ -210,7 +211,7 @@
         <h4><span class="badge">1</span>输入机器码，生成注册码</h4>
         <input id="actOrder" type="text" readonly tabindex="-1" aria-readonly="true" autocomplete="off" spellcheck="false">
         <input id="actMachineInput" type="text" placeholder="粘贴机器码（从软件授权窗口复制）" autocomplete="off" spellcheck="false">
-        <button type="button" onclick="genCode()">生成注册码</button>
+        <button type="button" onclick="genCode()">随机生成注册码</button>
         <div class="code-out" id="actGen"></div>
       </div>
     </div>
@@ -530,7 +531,7 @@ function openBuy(){document.getElementById('buyMask').classList.add('open')}
 function simPay(){
   var o=document.getElementById('actOrder');o.value=genOrderNo();
   closeBuy();
-  var g=document.getElementById('actGen');g.className='code-out';g.textContent='已模拟付款成功，订单号已更新，粘贴机器码后点「生成注册码」';
+  var g=document.getElementById('actGen');g.className='code-out';g.textContent='订单号已更新，粘贴机器码后点「随机生成注册码」';
 }
 function closeBuy(){document.getElementById('buyMask').classList.remove('open')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBuy()});
@@ -554,10 +555,11 @@ initOrder();
 <div class="buy-mask" id="buyMask" onclick="if(event.target===this)closeBuy()">
   <div class="buy-dlg">
     <button class="close" type="button" onclick="closeBuy()" aria-label="关闭">×</button>
-    <h3>购买注册码</h3>
-    <div class="sub">当前为演示阶段，付款流程为<b>模拟</b>：点下方按钮模拟付款成功，会生成一个<b>付款订单号</b>，再把它和机器码填进生成器即可得到注册码。</div>
-    <button class="buy-sim" type="button" onclick="simPay()">模拟付款成功</button>
-    <div class="tips">不模拟付款也能一直使用：推广阶段直接用机器码生成注册码即可，模拟付款只是演示流程。<br>真实收款接入后，这里会显示微信 / 支付宝收款二维码，订单号以支付平台账单为准。</div>
+    <h3>打赏作者</h3>
+    <div class="sub">推广阶段注册码免费获取，打赏完全自愿。<b>收款码图片位置已留好</b>，上传后会显示在这里。</div>
+    <div class="qr-slot" id="donateQr"><span>收款码图片位置（待上传）</span></div>
+    <button class="buy-sim" type="button" onclick="simPay()">免费获取注册码</button>
+    <div class="tips">不打赏也能一直使用：推广阶段直接用机器码即可生成注册码。</div>
   </div>
 </div>
 </body>
