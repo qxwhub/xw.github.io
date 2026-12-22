@@ -178,14 +178,14 @@
 <div class="wrap">
   <div class="act" id="activate">
     <div class="hd"><b>注册激活</b><span class="st" id="actSt">试用中</span><span class="demo-tag">演示</span></div>
-    <div class="desc">先试用、限 3 个工具；付款后用订单号生成注册码，粘进软件激活解锁全套。注册码绑定机器码，换电脑需重新生成。下方是完整流程演示。</div>
+    <div class="desc">下载后可免费试用 30 天，期间全部工具不限使用；到期后付款获取注册码，粘进软件即可永久激活。注册码绑定机器码，换电脑需重新生成。下方是完整流程演示。</div>
     <div class="grid">
       <div class="box">
         <h4>当前授权</h4>
         <div class="row"><span>授权状态</span><b id="actStatus">试用中</b></div>
-        <div class="row"><span>试用期</span><b id="actTrial">剩余 7 天</b></div>
-        <div class="row"><span>可用工具</span><b id="actTools">3 / 14 个</b></div>
-        <div class="bar"><i id="actBar" style="width:21%"></i></div>
+        <div class="row"><span>试用期限</span><b id="actTrial">30 天（全部工具可用）</b></div>
+        <div class="row"><span>可用工具</span><b id="actTools">14 / 14 个（不限）</b></div>
+        <div class="bar"><i id="actBar" style="width:100%"></i></div>
         <div class="mach"><span>本机机器码</span><code id="actMachine">----</code><button class="mini" onclick="copyMachine(this)">复制</button><button class="mini alt" onclick="changeMachine()">模拟换电脑</button></div>
       </div>
       <div class="form">
@@ -212,7 +212,8 @@
       <a href="#tools">⑥ 常用插件</a>
       <a href="#nest">⑦ 套材三件套</a>
       <a href="#mcp">⑧ AI 驱动 CAD</a>
-      <a href="#faq">⑨ 常见问题</a>
+      <a href="#license">⑨ 试用与激活</a>
+      <a href="#faq">⑩ 常见问题</a>
     </div>
   </div>
 
@@ -436,9 +437,26 @@
     <div class="note"><b>安全：</b>有会话令牌、权限分类、危险关键字拦截等多层防护。删除、另存这类不可逆操作会要求先确认；查状态、读数据可直接执行。</div>
   </section>
 
-  <!-- ⑨ FAQ -->
+  <!-- ⑨ 试用与激活 -->
+  <section id="license">
+    <h2><span class="num">9</span>试用与激活</h2>
+    <p>CadPanel 可以<b>免费试用 30 天</b>，试用期内<b>全部工具不限使用</b>，不需要注册码。到期后如需继续使用，购买注册码永久激活即可。</p>
+    <h3>怎么知道机器码？</h3>
+    <p>打开面板左侧「<b>授权</b>」入口，窗口里会显示本机机器码（形如 <code>ABCD-EFGH-IJKL-MNOP</code>），点「复制」即可。机器码根据本机硬件生成，每台电脑不一样。</p>
+    <h3>注册码怎么获取？</h3>
+    <ol>
+      <li>付款后，微信/支付宝账单里会有一个<b>订单号</b>（唯一的那一串数字）。</li>
+      <li>把<b>订单号 + 机器码</b>发给卖家，卖家据此生成注册码发回给你。</li>
+      <li>在软件「授权」窗口粘贴注册码，点「激活全套」，提示成功后即为永久授权。</li>
+    </ol>
+    <h3>换电脑了怎么办？</h3>
+    <p>注册码和机器码绑定，换电脑后机器码变了，旧注册码会失效。把<b>新机器码 + 原订单号</b>再发一次，卖家重新生成注册码即可，不用重复付款。</p>
+    <div class="note"><b>说明：</b>本页面顶部的「注册激活」模块是交互演示，点击可体验完整流程；真实授权状态保存在你本机，不影响软件试用。授权校验在插件程序内完成。</div>
+  </section>
+
+  <!-- ⑩ FAQ -->
   <section id="faq">
-    <h2><span class="num">9</span>常见问题</h2>
+    <h2><span class="num">10</span>常见问题</h2>
     <h3>点了磁贴没反应？</h3>
     <p>多半是旧版插件还在 CAD 内存里。<b>关掉 CAD 重开</b>，重新加载新版 dll 再点。改过 dll 不重启CAD，加载的还是旧界面。</p>
     <h3>插件命令输进去没反应？</h3>
@@ -546,9 +564,9 @@ function renderAct(){
   document.getElementById('actSt').textContent=on?'已激活':'试用中';
   document.getElementById('actSt').className='st'+(on?' on':'');
   document.getElementById('actStatus').textContent=on?'已激活（全套）':'试用中';
-  document.getElementById('actTrial').textContent=on?'无限制':'剩余 7 天';
-  document.getElementById('actTools').textContent=on?'14 / 14 个':'3 / 14 个';
-  document.getElementById('actBar').style.width=on?'100%':'21%';
+  document.getElementById('actTrial').textContent=on?'永久授权':'30 天（全部工具可用）';
+  document.getElementById('actTools').textContent='14 / 14 个（不限）';
+  document.getElementById('actBar').style.width='100%';
 }
 renderAct();
 </script>
