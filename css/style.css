@@ -267,21 +267,6 @@ body {
 .ctx-item.danger:hover{background:#fee2e2}
 .add-overlay{position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:150; display:none; overflow-y:auto; box-sizing:border-box; padding:32px 16px}
 .add-overlay.show{display:flex}
-/* ======== 每周签到 ======== */
-.ck-status{font-size:13px;color:#4b5563;background:#f8fafc;border:1px solid #e8edf4;border-radius:9px;padding:10px 12px;margin-bottom:12px}
-.ck-status b{color:#111827}
-.ck-status.ok{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
-.ck-status.err{border-color:#fecaca;background:#fef2f2;color:#dc2626}
-.ck-status .ck-ok{font-weight:700}
-.ck-coderow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.ck-coderow .ck-label{font-size:12px;color:#6b7280;flex-shrink:0}
-.ck-coderow .ck-code{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:15px;font-weight:800;letter-spacing:2px;color:#4338ca;background:#eef2ff;border:1px solid #e0e7ff;border-radius:8px;padding:6px 10px;text-align:center;user-select:all}
-.ck-tip{font-size:11.5px;color:#9ca3af;line-height:1.8;margin:0 0 12px}
-.ck-btn{width:100%;height:40px;border:0;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:transform .15s,filter .15s}
-.ck-btn:hover:enabled{transform:translateY(-1px);filter:brightness(1.05)}
-.ck-btn:disabled{opacity:.55;cursor:default}
-.ck-msg{font-size:12px;min-height:18px;margin-top:8px;color:#dc2626;text-align:center}
-.ck-msg.ok{color:#059669}
 .add-dialog{
   display:block; margin:auto; text-align:left;
   background:#ffffff; color:#1d1d1f;
