@@ -167,24 +167,30 @@ body {
 }
 .corner-dock button {
   width:38px; height:38px; border-radius:10px;
-  background:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.86);
   backdrop-filter:blur(28px) saturate(160%); -webkit-backdrop-filter:blur(28px) saturate(160%);
-  border:1px solid rgba(255,255,255,.5); cursor:pointer; padding:0;
+  border:1px solid rgba(255,255,255,.92); cursor:pointer; padding:0;
   display:flex; align-items:center; justify-content:center;
-  box-shadow:0 8px 32px rgba(29,29,31,.10); transition:var(--tran);
+  box-shadow:0 8px 28px rgba(29,29,31,.16); transition:var(--tran);
 }
-.corner-dock button:hover { background:rgba(255,255,255,.78); transform:translateY(-2px); }
+.corner-dock button:hover { background:#fff; transform:translateY(-2px); }
 .corner-dock .dock-icon{width:18px;height:18px;display:block;color:rgba(29,29,31,.72)}
-.corner-dock .dock-toggle{background:rgba(255,255,255,.78);width:40px;height:40px;border-radius:12px}
-.corner-dock .dock-toggle .dock-icon{width:20px;height:20px;transition:transform .28s ease}
+.corner-dock .dock-toggle{
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);
+  width:42px; height:42px; border-radius:13px;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 10px 30px rgba(79,70,229,.42);
+}
+.corner-dock .dock-toggle:hover{background:linear-gradient(135deg,#0284c7,#4f46e5)}
+.corner-dock .dock-toggle .dock-icon{width:21px;height:21px;transition:transform .28s ease}
 .corner-dock.open .dock-toggle .dock-icon{transform:rotate(90deg)}
-.corner-dock svg use[href="#icon-lemon"]{color:#facc15}
-.corner-dock svg use[href="#icon-cart"]{color:#f97316}
-.corner-dock svg use[href="#icon-cloud"]{color:#06b6d4}
-.corner-dock svg use[href="#icon-toolbox"]{color:#0ea5e9}
-.corner-dock svg use[href="#icon-grid"]{color:#8b5cf6}
-.corner-dock svg use[href="#icon-lightbulb"]{color:#f59e0b}
-.corner-dock svg use[href="#icon-gear"]{color:#64748b}
+.corner-dock .dock-toggle svg use[href="#icon-lemon"]{color:#fff!important}
+.corner-dock svg use[href="#icon-cart"]{color:#ea580c}
+.corner-dock svg use[href="#icon-cloud"]{color:#0891b2}
+.corner-dock svg use[href="#icon-toolbox"]{color:#0284c7}
+.corner-dock svg use[href="#icon-grid"]{color:#7c3aed}
+.corner-dock svg use[href="#icon-lightbulb"]{color:#d97706}
+.corner-dock svg use[href="#icon-gear"]{color:#475569}
 @media (max-width:520px) {
   .short-grid{grid-template-columns:repeat(4,56px); gap:12px; margin-top:4px}
   .short-item{width:56px; height:60px; border-radius:10px; font-size:18px}
