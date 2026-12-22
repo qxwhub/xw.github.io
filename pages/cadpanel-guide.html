@@ -58,6 +58,16 @@
     .act .msg.ok{color:#059669}
     .act .foot-note{font-size:11px;color:#9ca3af;margin-top:14px;line-height:1.7}
     .act .reset{font-size:11px;color:#6b7280;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+    .act .form h4{font-size:12px;color:#6b7280;font-weight:700;margin:2px 0 0}
+    .act .mach{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #e5e7eb}
+    .act .mach span{font-size:12px;color:#6b7280}
+    .act .mach code{font-size:12px;font-family:ui-monospace,Consolas,monospace;color:#4338ca;background:#eef2ff;border:1px solid #e0e7ff;border-radius:6px;padding:3px 7px;letter-spacing:.5px;user-select:all}
+    .act .mini{font-size:11px;border:1px solid #d1d5db;background:#fff;color:#4b5563;border-radius:6px;padding:3px 8px;cursor:pointer;transition:.15s}
+    .act .mini:hover{background:#f3f4f6}
+    .act .mini.alt{color:#b45309;border-color:#fcd34d}
+    .act .code-out{font-size:12px;min-height:18px;color:#374151;line-height:2}
+    .act .code-out code{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#4338ca;background:#eef2ff;border-radius:5px;padding:2px 6px;user-select:all}
+    .act .code-out.err{color:#dc2626}
     @media(max-width:640px){.act .grid{grid-template-columns:1fr}}
 
     .wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
@@ -168,7 +178,7 @@
 <div class="wrap">
   <div class="act" id="activate">
     <div class="hd"><b>注册激活</b><span class="st" id="actSt">试用中</span><span class="demo-tag">演示</span></div>
-    <div class="desc">下载后可先试用一段时间、体验部分工具；输入注册码即可解锁全套。下面是界面演示。</div>
+    <div class="desc">先试用、限 3 个工具；付款后用订单号生成注册码，粘进软件激活解锁全套。注册码绑定机器码，换电脑需重新生成。下方是完整流程演示。</div>
     <div class="grid">
       <div class="box">
         <h4>当前授权</h4>
@@ -176,14 +186,20 @@
         <div class="row"><span>试用期</span><b id="actTrial">剩余 7 天</b></div>
         <div class="row"><span>可用工具</span><b id="actTools">3 / 14 个</b></div>
         <div class="bar"><i id="actBar" style="width:21%"></i></div>
+        <div class="mach"><span>本机机器码</span><code id="actMachine">----</code><button class="mini" onclick="copyMachine(this)">复制</button><button class="mini alt" onclick="changeMachine()">模拟换电脑</button></div>
       </div>
       <div class="form">
-        <input id="actCode" type="text" placeholder="输入注册码" autocomplete="off" spellcheck="false">
+        <h4>① 付款后 · 获取注册码</h4>
+        <input id="actOrder" type="text" placeholder="输入付款订单号" autocomplete="off" spellcheck="false">
+        <button type="button" onclick="genCode()">生成注册码</button>
+        <div class="code-out" id="actGen"></div>
+        <h4>② 软件内 · 激活</h4>
+        <input id="actCode" type="text" placeholder="粘贴注册码" autocomplete="off" spellcheck="false">
         <button type="button" onclick="doActivate()">激活全套</button>
         <div class="msg" id="actMsg"></div>
       </div>
     </div>
-    <div class="foot-note">演示注册码：<code>CADPANEL-2026-DEMO</code>　·　状态保存在本机浏览器，<button class="reset" onclick="resetAct()">重置演示</button><br>此为界面演示，真实授权校验需在插件程序内实现。</div>
+    <div class="foot-note">流程：软件里复制机器码 → 付款 → 填订单号+机器码生成注册码 → 粘进软件激活；换电脑后机器码变了，注册码失效，需重新生成。<br>状态与机器码保存在本机浏览器。<button class="reset" onclick="resetAct()">重置演示</button>　·　此为界面演示，真实授权校验需在插件程序内实现。</div>
   </div>
   <div class="toc">
     <b>目录 · 点标题直接跳</b>
@@ -456,8 +472,77 @@ function toggleDl(e){
   if(!was)wrap.classList.add('open');
 }
 document.addEventListener('click',function(){document.querySelectorAll('.dl-wrap').forEach(function(w){w.classList.remove('open')})});
+/* ---- 注册激活演示：机器码 + 订单号 → 注册码 → 激活（换机失效） ---- */
+function actHash(s){
+  var h=5381,i;
+  for(i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}
+  var h2=2166136261;
+  for(i=0;i<s.length;i++){h2^=s.charCodeAt(i);h2=Math.imul(h2,16777619)>>>0}
+  return (h.toString(16)+h2.toString(16)+'00000000').slice(0,8).toUpperCase();
+}
+function getMachine(){
+  var m=localStorage.getItem('cadpanel_machine');
+  if(!m){
+    var s='';
+    for(var i=0;i<16;i++)s+=Math.floor(Math.random()*16).toString(16).toUpperCase();
+    m=s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16);
+    localStorage.setItem('cadpanel_machine',m);
+  }
+  return m;
+}
+function changeMachine(){
+  var s='';
+  for(var i=0;i<16;i++)s+=Math.floor(Math.random()*16).toString(16).toUpperCase();
+  var m=s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16);
+  localStorage.setItem('cadpanel_machine',m);
+  document.getElementById('actGen').textContent='';
+  document.getElementById('actCode').value='';
+  document.getElementById('actMsg').textContent='';
+  renderAct();
+  var g=document.getElementById('actGen');g.className='code-out';g.textContent='已模拟换电脑，机器码已变更。请用新机器码重新生成注册码。';
+}
+function copyText(t,btn){
+  function done(){var o=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=o},1200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){legacyCopy(t,done)})}
+  else legacyCopy(t,done);
+}
+function legacyCopy(t,done){
+  var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+  document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a);
+}
+function copyMachine(btn){copyText(getMachine(),btn)}
+function genCode(){
+  var order=document.getElementById('actOrder').value.trim(),g=document.getElementById('actGen');
+  if(!order){g.className='code-out err';g.textContent='请先填写付款订单号';return}
+  var m=getMachine(),mh=actHash(m),oh=actHash(order+'|'+m);
+  var code='CADP-'+mh.slice(0,4)+mh.slice(4,8)+'-'+oh.slice(0,4)+'-'+oh.slice(4,8);
+  g.className='code-out';
+  g.innerHTML='注册码：<code>'+code+'</code> <button type="button" class="mini" onclick="copyText(\''+code+'\',this)">复制</button>';
+}
+function doActivate(){
+  var code=document.getElementById('actCode').value.trim().toUpperCase().replace(/\s/g,''),msg=document.getElementById('actMsg');
+  var mh=actHash(getMachine());
+  var prefix='CADP-'+mh;
+  if(code.indexOf(prefix)===0){
+    localStorage.setItem('cadpanel_act_machine',getMachine());renderAct();
+    msg.className='msg ok';msg.textContent='激活成功！注册码与本机匹配，全套 14 个工具已解锁';
+  }else if(code.indexOf('CADP-')===0){
+    msg.className='msg';msg.textContent='激活失败：注册码绑定的机器码与本机不符。换电脑后需用新机器码重新生成注册码。';
+  }else{
+    msg.className='msg';msg.textContent='注册码格式不对，应形如 CADP-XXXXXXXX-XXXX-XXXX';
+  }
+}
+function resetAct(){
+  localStorage.removeItem('cadpanel_act_machine');
+  document.getElementById('actOrder').value='';
+  document.getElementById('actCode').value='';
+  document.getElementById('actGen').textContent='';
+  document.getElementById('actMsg').textContent='';
+  renderAct();
+}
 function renderAct(){
-  var on=localStorage.getItem('cadpanel_act_demo')==='1';
+  var m=getMachine(),on=localStorage.getItem('cadpanel_act_machine')===m;
+  document.getElementById('actMachine').textContent=m;
   document.getElementById('actSt').textContent=on?'已激活':'试用中';
   document.getElementById('actSt').className='st'+(on?' on':'');
   document.getElementById('actStatus').textContent=on?'已激活（全套）':'试用中';
@@ -465,16 +550,6 @@ function renderAct(){
   document.getElementById('actTools').textContent=on?'14 / 14 个':'3 / 14 个';
   document.getElementById('actBar').style.width=on?'100%':'21%';
 }
-function doActivate(){
-  var code=document.getElementById('actCode').value.trim().toUpperCase(), msg=document.getElementById('actMsg');
-  if(code==='CADPANEL-2026-DEMO'){
-    localStorage.setItem('cadpanel_act_demo','1');renderAct();
-    msg.className='msg ok';msg.textContent='激活成功，全套 14 个工具已解锁';
-  }else{
-    msg.className='msg';msg.textContent='注册码无效，演示码：CADPANEL-2026-DEMO';
-  }
-}
-function resetAct(){localStorage.removeItem('cadpanel_act_demo');document.getElementById('actCode').value='';document.getElementById('actMsg').textContent='';renderAct()}
 renderAct();
 </script>
 </body>
