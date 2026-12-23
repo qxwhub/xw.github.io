@@ -349,8 +349,8 @@ body {
   .m-table td{height:36px; font-size:13px}
   #clock{font-size:36px; letter-spacing:2px}
   .clock-row .logo-inline{font-size:38px;transform:translateY(4px)}
-  /* 主页内容垂直位置：手机上整组（时钟+日期+搜索框）上下居中 */
-  #app{padding:12px 10px; transform:none; animation:none}
+  /* 主页内容垂直位置：手机上不再按桌面 -19vh 顶上去 */
+  #app{padding:12px 10px; transform:translateY(-8vh); animation:none}
   /* 快捷入口：手机每行 5 个、缩小间距，一屏能看到更多分类 */
   .short-grid{grid-template-columns:repeat(5,52px); gap:10px 8px; margin-top:4px}
   .short-item{width:52px; height:56px; border-radius:10px; font-size:17px}
@@ -390,9 +390,9 @@ body {
 .site-footer a:hover{color:#fff}
 .site-footer .dot{opacity:.55}
 @media (max-width:560px){
-  /* 手机：页脚靠左下、与右下悬浮按钮同底线，各占一角不打架 */
+  /* 手机：页脚水平居中，字号缩小避免与右下悬浮按钮冲突 */
   .site-footer{
-    left:12px; right:70px; transform:none; justify-content:flex-start;
+    left:50%; right:auto; transform:translateX(-50%); justify-content:center;
     bottom:14px; font-size:10px; gap:5px; letter-spacing:0;
   }
 }
