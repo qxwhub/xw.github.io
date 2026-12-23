@@ -12,13 +12,13 @@
 //  2. 壁纸列表
 // ============================================================
 var WPS = [
+  'assets/macos-mojave-fusion.jpg?v=905c4a26',
   'assets/wp-default.svg?v=9d0526eb',
   'assets/wp-blue.svg?v=0fb926f1',
   'assets/wp-teal.svg?v=3637af4a',
   'assets/wp-pink.svg?v=a392b4b5',
   'assets/wp-grey.svg?v=a949c596',
   'assets/macos-catalina-mountains.jpg?v=5318ebec',
-  'assets/macos-mojave-fusion.jpg?v=905c4a26',
   'assets/macos-monterey-stock-.jpg?v=5524b574',
   'assets/macos-sierra-sierra.jpg?v=e0d58a84',
   'assets/vector-art-colorful.jpg?v=45432d37',
