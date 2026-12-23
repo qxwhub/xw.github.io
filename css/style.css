@@ -349,8 +349,8 @@ body {
   .m-table td{height:36px; font-size:13px}
   #clock{font-size:36px; letter-spacing:2px}
   .clock-row .logo-inline{font-size:38px;transform:translateY(4px)}
-  /* 主页内容垂直位置：手机上不再按桌面 -19vh 顶上去 */
-  #app{padding:12px 10px; transform:translateY(-8vh); animation:none}
+  /* 主页内容垂直位置：与桌面一致 -19vh，保持原来的高度 */
+  #app{padding:12px 10px; transform:translateY(-19vh); animation:none}
   /* 快捷入口：手机每行 5 个、缩小间距，一屏能看到更多分类 */
   .short-grid{grid-template-columns:repeat(5,52px); gap:10px 8px; margin-top:4px}
   .short-item{width:52px; height:56px; border-radius:10px; font-size:17px}
