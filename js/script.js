@@ -671,7 +671,7 @@ function openToolbox() {
   var ov = document.getElementById('toolboxOverlay');
   if (!ov) { location.href = 'pages/toolbox.html'; return; }
   var frame = document.getElementById('toolboxFrame');
-  if (frame && !frame.getAttribute('src')) frame.setAttribute('src', 'pages/toolbox.html');
+  if (frame && !frame.getAttribute('src')) frame.setAttribute('src', 'pages/toolbox.html?t=' + Date.now());
   ov.classList.add('show');
 }
 function closeToolbox() {
