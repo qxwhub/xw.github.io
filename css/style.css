@@ -179,8 +179,9 @@ body {
 .corner-dock .dock-toggle{
   background:linear-gradient(135deg,#0ea5e9,#6366f1);
   width:42px; height:42px; border-radius:13px;
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 10px 30px rgba(79,70,229,.42);
+  border:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 22px rgba(79,70,229,.34);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
 }
 .corner-dock .dock-toggle:hover{background:linear-gradient(135deg,#0284c7,#4f46e5)}
 .corner-dock .dock-toggle .dock-icon{width:21px;height:21px;transition:transform .28s ease}
@@ -348,17 +349,24 @@ body {
   .m-table td{height:36px; font-size:13px}
   #clock{font-size:36px; letter-spacing:2px}
   .clock-row .logo-inline{font-size:38px;transform:translateY(4px)}
-  .short-grid{grid-template-columns:repeat(4,56px); gap:12px; margin-top:4px}
-  .short-item{width:56px; height:60px; border-radius:10px; font-size:18px}
-  .short-item .s-ico{font-size:18px}
-  .short-item .s-lbl{font-size:9px; max-width:50px}
-  .search-box{font-size:14px; height:40px; padding:0 40px 0 62px}
-  .search-go-btn{width:32px;height:32px;top:4px;right:4px}
-  .engine-in-btn{height:32px;font-size:11px;padding:0 8px 0 10px}
-  #app{padding:12px 8px}
+  /* 主页内容垂直位置：手机上不再按桌面 -19vh 顶上去 */
+  #app{padding:12px 10px; transform:translateY(-8vh); animation:none}
+  /* 快捷入口：手机每行 5 个、缩小间距，一屏能看到更多分类 */
+  .short-grid{grid-template-columns:repeat(5,52px); gap:10px 8px; margin-top:4px}
+  .short-item{width:52px; height:56px; border-radius:10px; font-size:17px}
+  .short-item .s-ico{font-size:17px}
+  .short-item .s-lbl{font-size:9px; max-width:46px}
+  /* 输入框字号 16px：iOS 聚焦时不会自动放大页面 */
+  .search-box{font-size:16px; height:42px; padding:0 42px 0 62px}
+  .search-go-btn{width:34px;height:34px;top:4px;right:4px}
+  .engine-in-btn{height:34px;font-size:11px;padding:0 8px 0 10px}
+  /* 悬浮按钮触控尺寸加大到 40/46px，圆角同步 */
   .corner-dock{right:12px; bottom:12px; gap:6px}
-  .corner-dock button{width:34px; height:34px; border-radius:9px}
+  .corner-dock button{width:40px; height:40px; border-radius:10px}
+  .corner-dock .dock-toggle{width:46px; height:46px; border-radius:14px}
+  .add-overlay{padding:18px 10px}
   .add-dialog{width:270px}
+  .add-dialog.short-panel{max-height:84vh}
 }
 
 /* ======== 自定义滚动条 ======== */
