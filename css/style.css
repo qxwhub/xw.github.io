@@ -390,5 +390,9 @@ body {
 .site-footer a:hover{color:#fff}
 .site-footer .dot{opacity:.55}
 @media (max-width:560px){
-  .site-footer{font-size:10.5px; gap:6px; bottom:56px}
+  /* 手机：页脚靠左下、与右下悬浮按钮同底线，各占一角不打架 */
+  .site-footer{
+    left:12px; right:70px; transform:none; justify-content:flex-start;
+    bottom:14px; font-size:10px; gap:5px; letter-spacing:0;
+  }
 }
