@@ -393,17 +393,6 @@
 <body>
 <script src="../assets/icons.js?v=125a0bb4" defer></script>
 
-<div class="topbar">
-  <a class="home" href="../index.html"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-home"></use></svg> 首页</a>
-  <a class="home" href="found.html"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-lightbulb"></use></svg> 发现</a>
-  <a class="home active" href="toolbox.html"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-toolbox"></use></svg> 工具箱</a>
-  <a class="home" href="guanyu.html"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-info"></use></svg> 关于</a>
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="搜索工具…" autocomplete="off">
-    <button class="search-btn" id="searchBtn" onclick="toggleSearch()" title="搜索"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-search"></use></svg></button>
-  </div>
-</div>
-
 <div class="wrap">
 
   <!-- ==================== 顶部：功能显示区 ==================== -->
@@ -2667,6 +2656,11 @@
   // ===================== 工具箱：搜索工具 =====================
   var searchInput = document.getElementById('searchInput');
   var searchBtn = document.getElementById('searchBtn');
+  if (!searchInput) {
+    // 顶部导航/搜索栏已移除：搜索函数置空，避免脚本报错
+    window.toggleSearch = function () {};
+    window.doSearch = function () {};
+  } else {
   var TOOL_KEYWORDS = [
     { name:'file', words:['文件','传输','发送','接收','传文件','p2p','直连','免服务器'] },
     { name:'img',  words:['图片','压缩','背景','换背景','水印','去除','抠图','图像'] },
@@ -2725,6 +2719,7 @@
     if (card) card.scrollIntoView({ behavior:'smooth', block:'nearest' });
     searchInput.value = '';
   };
+  }
 
   // ===================== 工具箱：工具切换 =====================
   window.switchTool = function(name) {

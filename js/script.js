@@ -678,6 +678,26 @@ function closeToolbox() {
   var ov = document.getElementById('toolboxOverlay');
   if (ov) ov.classList.remove('show');
 }
+// 弹层无标题栏/关闭按钮后：点遮罩空白处或按 Esc 关闭
+(function () {
+  function bindDismiss(id, closeFn) {
+    var ov = document.getElementById(id);
+    if (!ov) return;
+    ov.addEventListener('click', function (e) { if (e.target === ov) closeFn(); });
+  }
+  bindDismiss('toolboxOverlay', closeToolbox);
+  bindDismiss('shortPanelOverlay', function () {
+    var ov = document.getElementById('shortPanelOverlay');
+    if (ov && ov.classList.contains('show')) toggleShortPanel();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var tb = document.getElementById('toolboxOverlay');
+    if (tb && tb.classList.contains('show')) { closeToolbox(); return; }
+    var sp = document.getElementById('shortPanelOverlay');
+    if (sp && sp.classList.contains('show')) toggleShortPanel();
+  });
+})();
 // 快捷入口里若配置的是本站工具箱地址，也走主页弹层打开，不开新标签
 function openShortLink(e, i) {
   var s = shortcuts[i];
