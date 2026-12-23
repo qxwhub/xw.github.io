@@ -792,9 +792,9 @@ function renderDock() {
   dock.innerHTML =
       '<div class="dock-items" id="dockItems">'
     + btn('云盘', "window.open('https://navlemon.com/','_blank')", '', '#icon-cloud')
+    + btn('发现', 'goPage.call(this)', ' data-u="pages/found.html"', '#icon-lightbulb')
     + btn('工具箱', 'openToolbox()', '', '#icon-toolbox')
     + btn('网站', 'toggleShortPanel()', '', '#icon-grid')
-    + btn('发现', 'goPage.call(this)', ' data-u="pages/found.html"', '#icon-lightbulb')
     + btn('设置', 'toggleSettings()', '', '#icon-gear')
     + '</div>'
     + '<button class="dock-toggle" id="dockToggle" title="展开 / 收起" onclick="toggleDock()">'
