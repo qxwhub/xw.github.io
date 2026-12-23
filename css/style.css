@@ -279,9 +279,9 @@ body {
 .edit-fields .inp{margin:0}
 .add-dialog .inp{margin-bottom:8px}
 
-/* 网站快捷入口弹窗：只滚动内容区（关闭按钮保留原样，标题文字已去掉） */
-.add-dialog.short-panel{display:flex; flex-direction:column; overflow:hidden}
-.add-dialog.short-panel .modal-header{flex:0 0 auto; margin-bottom:11px}
+/* 网站快捷入口弹窗：只滚动内容区；关闭按钮悬浮右上角不占位（标题文字已去掉） */
+.add-dialog.short-panel{display:flex; flex-direction:column; overflow:hidden; position:relative}
+.add-dialog.short-panel .modal-header{position:absolute; top:0; right:0; z-index:6; margin:0; padding:8px 10px}
 .add-dialog.short-panel .short-body{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding-right:2px}
 
 /* 工具箱弹层：主页内嵌 iframe 直接显示，不跳转页面 */
