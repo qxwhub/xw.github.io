@@ -6,9 +6,9 @@
     <title>酸柠檬</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 2 24 20'%3E%3Cpath d='M12 3c-4.6 0-8 3.2-8 7.2 0 3.8 3.2 8.3 8 8.3s8-4.5 8-8.3C20 6.2 16.6 3 12 3z' fill='%23facc15' stroke='%23eab308' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 3c-1-1.8-3.5-2.5-5.5-1.8 1 1.5 3.5 2 5.5 1.8z' fill='%2378350f'/%3E%3C/svg%3E">
     <link rel="preload" as="image" href="assets/wp-default.svg?v=9d0526eb">
-    <link rel="preload" as="script" href="js/script.js?v=548ddc3c">
+    <link rel="preload" as="script" href="js/script.js?v=1bdf7bcf">
     <link rel="stylesheet" href="assets/icons.css?v=64309f72">
-    <link rel="stylesheet" href="css/style.css?v=3d8e2b61">
+    <link rel="stylesheet" href="css/style.css?v=f8d1f925">
     <script>
       var _hmt = _hmt || [];
       (function() {
@@ -112,6 +112,19 @@
     </div>
 </div>
 
+<!-- ======== 工具箱弹层：主页内直接打开，不再跳转页面 ======== -->
+<div class="add-overlay" id="toolboxOverlay">
+    <div class="add-dialog toolbox-dialog">
+        <div class="modal-header">
+            <h3 style="margin:0">工具箱</h3>
+            <button class="modal-close" onclick="closeToolbox()"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-x"></use></svg></button>
+        </div>
+        <div class="toolbox-body">
+            <iframe id="toolboxFrame" title="工具箱" loading="lazy"></iframe>
+        </div>
+    </div>
+</div>
+
 <!-- ======== 确认弹窗 ======== -->
 <div class="add-overlay" id="confirmOverlay">
     <div class="add-dialog" style="width:360px">
@@ -130,7 +143,7 @@
     <div class="ctx-item danger" onclick="deleteShortcut()"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-trash"></use></svg> 删除</div>
 </div>
 
-<script src="js/script.js?v=548ddc3c" defer></script>
+<script src="js/script.js?v=1bdf7bcf" defer></script>
 
 </body>
 </html>

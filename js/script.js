@@ -558,7 +558,7 @@ function renderShorts() {
          + '</div>';
       lastCat = cat;
     }
-    h += '<a class="short-item" href="' + _esc(_safeUrl(s.u)) + '" target="_blank" data-idx="' + i + '" oncontextmenu="ctxShort(event,' + i + ')">'
+    h += '<a class="short-item" href="' + _esc(_safeUrl(s.u)) + '" target="_blank" data-idx="' + i + '" oncontextmenu="ctxShort(event,' + i + ')" onclick="return openShortLink(event,' + i + ')">'
        + '<span class="s-ico">' + renderIcon(s) + '</span>'
        + '<span class="s-lbl">' + _esc(s.n) + '</span></a>';
   }
@@ -666,6 +666,32 @@ function saveShorts() {
 //  13. 捷径导入 / 导出（原收藏管理功能已移除，管理入口迁至快捷入口弹窗）
 // ============================================================
 
+// 工具箱弹层：在主页内用 iframe 直接显示，不跳转页面（首次打开才加载）
+function openToolbox() {
+  var ov = document.getElementById('toolboxOverlay');
+  if (!ov) { location.href = 'pages/toolbox.html'; return; }
+  var frame = document.getElementById('toolboxFrame');
+  if (frame && !frame.getAttribute('src')) frame.setAttribute('src', 'pages/toolbox.html');
+  ov.classList.add('show');
+}
+function closeToolbox() {
+  var ov = document.getElementById('toolboxOverlay');
+  if (ov) ov.classList.remove('show');
+}
+// 快捷入口里若配置的是本站工具箱地址，也走主页弹层打开，不开新标签
+function openShortLink(e, i) {
+  var s = shortcuts[i];
+  var u = s && s.u ? String(s.u) : '';
+  if (/(^|\/)pages\/toolbox\.html(\?|#|$)/.test(u)) {
+    if (e && e.preventDefault) e.preventDefault();
+    var sp = document.getElementById('shortPanelOverlay');
+    if (sp) sp.classList.remove('show');
+    openToolbox();
+    return false;
+  }
+  return true;
+}
+
 // 网站快捷入口弹窗：显示全部捷径
 function toggleShortPanel() {
   var ov = document.getElementById('shortPanelOverlay');
@@ -739,7 +765,11 @@ window.goHome = function() { location.href = 'index.html'; };
 window.goPage = function() {
   var btn = this && this.getAttribute ? this : event.target;
   while (btn && !btn.getAttribute('data-u')) btn = btn.parentElement;
-  if (btn) location.href = btn.getAttribute('data-u');
+  if (btn) {
+    var u = btn.getAttribute('data-u');
+    if (/(^|\/)pages\/toolbox\.html(\?|#|$)/.test(u)) { openToolbox(); return; }
+    location.href = u;
+  }
 };
 
 function renderDock() {
@@ -752,7 +782,7 @@ function renderDock() {
   dock.innerHTML =
       '<div class="dock-items" id="dockItems">'
     + btn('云盘', "window.open('https://navlemon.com/','_blank')", '', '#icon-cloud')
-    + btn('工具箱', 'goPage.call(this)', ' data-u="pages/toolbox.html"', '#icon-toolbox')
+    + btn('工具箱', 'openToolbox()', '', '#icon-toolbox')
     + btn('网站', 'toggleShortPanel()', '', '#icon-grid')
     + btn('发现', 'goPage.call(this)', ' data-u="pages/found.html"', '#icon-lightbulb')
     + btn('设置', 'toggleSettings()', '', '#icon-gear')
