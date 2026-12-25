@@ -1,6 +1,6 @@
 {
   "version": "1.1.1",
   "note": "优化自动升级流程，安装更顺畅；升级下载的安装包用完自动删除不占空间",
-  "download": "https://qxwhub.github.io/xw.github.io/Resources/CadPanelSetup.exe",
-  "sha256": "98c889e4023f64d07c66fb9fe86f3829682ece19536be49a1919b25d23cc5c89"
+  "download": "https://qxwhub.github.io/xw.github.io/Resources/CadPanelSetup.exe?v=fix202612251800",
+  "sha256": "11fb7ba49fceddea067b96143c9f48968494f16204113df90372e055b009b417"
 }
