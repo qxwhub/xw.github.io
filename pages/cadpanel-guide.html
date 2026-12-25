@@ -80,6 +80,12 @@
     .fn-steps li i{font-style:normal;font-weight:800;color:#6366f1;flex-shrink:0}
     .fn-tip{margin-top:6px;font-size:10px;color:#92400e;background:#fffbeb;border-radius:5px;padding:3px 6px;line-height:1.4}
     .no-result{display:none;text-align:center;color:#94a3b8;font-size:13px;padding:28px;background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
+    .pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 4px;font-size:12.5px;color:#64748b}
+    .pg-btn{border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;min-width:34px}
+    .pg-btn:hover:not(:disabled){border-color:#6366f1;color:#4f46e5}
+    .pg-btn:disabled{opacity:.42;cursor:default}
+    .pg-btn.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+    .pg-info{margin-left:8px;font-size:12px;color:#94a3b8}
 
     /* 双栏信息卡 */
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
@@ -353,6 +359,12 @@
       </div>
     </div>
     <div class="no-result" id="noResult">没找到匹配的功能，换个关键词试试（也可以直接搜命令名，如 BPPDF）</div>
+    <div class="pager" id="pager" style="display:none">
+      <button class="pg-btn" id="pgPrev" type="button">上一页</button>
+      <span id="pgNums" style="display:flex;gap:6px"></span>
+      <button class="pg-btn" id="pgNext" type="button">下一页</button>
+      <span class="pg-info" id="pgInfo"></span>
+    </div>
   </div>
 
   <!-- 签到与目录 -->
@@ -449,31 +461,72 @@ function closeBuy(){document.getElementById('buyMask').classList.remove('open')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBuy()});
 
 (function(){
+  var PAGE_SIZE = 8; // 每页 8 个（2 行 x 4 列）
   var curCat = 'all';
+  var curPage = 1;
   var btns = document.querySelectorAll('.cat-btn');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.fn-card'));
   var kw = document.getElementById('kw');
-  function apply(){
+  var pager = document.getElementById('pager');
+  var pgPrev = document.getElementById('pgPrev');
+  var pgNext = document.getElementById('pgNext');
+  var pgNums = document.getElementById('pgNums');
+  var pgInfo = document.getElementById('pgInfo');
+
+  function apply(scrollTop){
     var q = (kw.value || '').toLowerCase().trim();
-    var shown = 0;
-    cards.forEach(function(c){
+    var matched = cards.filter(function(c){
       var okCat = (curCat === 'all' || c.getAttribute('data-cat') === curCat);
       var okKw = (!q || c.textContent.toLowerCase().indexOf(q) >= 0);
-      var show = okCat && okKw;
-      c.style.display = show ? '' : 'none';
-      if (show) shown++;
+      return okCat && okKw;
     });
-    document.getElementById('noResult').style.display = shown === 0 ? 'block' : 'none';
+    var totalPages = Math.ceil(matched.length / PAGE_SIZE);
+    if (curPage > totalPages) curPage = totalPages || 1;
+    var start = (curPage - 1) * PAGE_SIZE;
+    var end = start + PAGE_SIZE;
+    cards.forEach(function(c){ c.style.display = 'none'; });
+    matched.slice(start, end).forEach(function(c){ c.style.display = ''; });
+    document.getElementById('noResult').style.display = matched.length === 0 ? 'block' : 'none';
+
+    if (totalPages <= 1) {
+      pager.style.display = 'none';
+    } else {
+      pager.style.display = 'flex';
+      pgPrev.disabled = (curPage <= 1);
+      pgNext.disabled = (curPage >= totalPages);
+      pgNums.innerHTML = '';
+      for (var p = 1; p <= totalPages; p++) {
+        (function(num){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pg-btn' + (num === curPage ? ' on' : '');
+          b.textContent = num;
+          b.addEventListener('click', function(){ curPage = num; apply(true); });
+          pgNums.appendChild(b);
+        })(p);
+      }
+      pgInfo.textContent = '第 ' + curPage + ' / ' + totalPages + ' 页（共 ' + matched.length + ' 个）';
+    }
+    if (scrollTop) {
+      var el = document.getElementById('fn');
+      var r = el.getBoundingClientRect();
+      if (r.top < 10) window.scrollTo({ top: window.pageYOffset + r.top - 120, behavior: 'smooth' });
+    }
   }
+
   btns.forEach(function(b){
     b.addEventListener('click', function(){
       btns.forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
       curCat = b.getAttribute('data-cat');
-      apply();
+      curPage = 1;
+      apply(false);
     });
   });
-  kw.addEventListener('input', apply);
+  kw.addEventListener('input', function(){ curPage = 1; apply(false); });
+  pgPrev.addEventListener('click', function(){ if (curPage > 1) { curPage--; apply(true); } });
+  pgNext.addEventListener('click', function(){ curPage++; apply(true); });
+  apply(false);
 })();
 </script>
 
