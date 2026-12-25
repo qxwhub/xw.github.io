@@ -217,26 +217,26 @@
   <section id="install">
     <h2><span class="num">1</span>安装与打开面板</h2>
     <h3>第一步：运行安装程序</h3>
-    <p>双击 <code>CadPanelSetup.exe</code>，按提示点「下一步」。默认装到 <code>%APPDATA%\Autodesk\ApplicationPlugins\CadPanel.bundle</code>，这个位置免管理员、CAD 自动识别；想装到别的盘就自己选目录，安装程序会自动写注册表加载项。装完完全关闭 CAD 再重新打开即可。</p>
-    <p>装好以后别删安装目录，也别单独挪动 <code>Contents\CadPanel.dll</code>，CAD 启动时要按这个路径自动加载。若提示没找到 AutoCAD，先把要装的 CAD 版本启动一次，再重跑安装程序。</p>
+    <p>双击 <code>CadPanelSetup.exe</code>，按提示点「下一步」。默认装到 <code>%APPDATA%\CadPanel</code>（免管理员）；想装到别的盘就自己选目录。接着会出现 <b>「选择 AutoCAD 版本」</b> 页，勾选要启用 CadPanel 的 CAD 版本，只给勾选的版本写加载项，未勾选的版本不受影响。装完完全关闭 CAD 再重新打开即可。</p>
+    <p>装好以后别删安装目录，也别单独挪动 <code>Contents\CadPanel.dll</code>，CAD 启动时要按这个路径自动加载。若「选择 AutoCAD 版本」页是空的，先把要装的 CAD 版本启动一次，再重跑安装程序。</p>
     <h3>第三步：重启 CAD，打开面板</h3>
     <p>重启 AutoCAD 后，菜单栏会出现 <code>CadPanel</code>。点 <b>主面板</b>，或命令行输 <code>PCAD</code> 回车，功能面板就出来了（默认停靠在左侧）。需要在线帮助时点 <b>使用帮助</b>，或输 <code>HOMECAD</code>。</p>
     <h3>第四步：插件放哪、图库放哪、说明在哪</h3>
-    <p>安装程序建出来的是 <code>%APPDATA%\Autodesk\ApplicationPlugins\CadPanel.bundle</code>（或你自选的安装目录），里面 <code>Contents</code> / <code>Plugins</code> / <code>Blocks</code> 三个文件夹。<b>不要只拷走 CadPanel.dll</b>，面板靠主程序所在的相对路径去找插件和图库。目录长这样（路径只是举例，按你实际位置找）：</p>
-    <div class="tree">%APPDATA%\Autodesk\ApplicationPlugins\CadPanel.bundle\
-├─ PackageContents.xml ← CAD 自动加载配置，别动
-├─ Contents\          ← 主程序和 MCP，别动、别单独挪
+    <p>安装程序建出来的是 <code>%APPDATA%\CadPanel</code>（或你自选的安装目录），里面 <code>Contents</code> / <code>Plugins</code> / <code>Blocks</code> 三个文件夹。<b>不要只拷走 CadPanel.dll</b>，面板靠主程序所在的相对路径去找插件和图库。目录长这样（路径只是举例，按你实际位置找）：</p>
+    <div class="tree">%APPDATA%\CadPanel\
+├─ PackageContents.xml ← 安装配置文件，别动
+├─ Contents\          ← 主程序和升级器，别动、别单独挪
 ├─ Plugins\           ← 你的插件放这里；插件使用说明.txt 就在这个文件夹里
 └─ Blocks\            ← 你的图库 DWG 放这里</div>
-    <p><b>放插件：</b>把 <code>.dll / .lsp / .vlx</code> 等丢进 <code>CadPanel.bundle\Plugins</code>，面板「插件」页会自动列出。<b>包里的「插件使用说明.txt」也在这个文件夹里</b>——网页只讲大致规则，想看完整命名和加载说明，必须打开这个文件夹才能看到。</p>
-    <p><b>放图库：</b>把图块 <code>.dwg</code> 丢进 <code>CadPanel.bundle\Blocks</code>，面板「图库」页会生成缩略图。图库里右键「打开文件所在位置」可以直接跳到这个文件夹。</p>
+    <p><b>放插件：</b>把 <code>.dll / .lsp / .vlx</code> 等丢进 <code>CadPanel\Plugins</code>，面板「插件」页会自动列出。<b>包里的「插件使用说明.txt」也在这个文件夹里</b>——网页只讲大致规则，想看完整命名和加载说明，必须打开这个文件夹才能看到。</p>
+    <p><b>放图库：</b>把图块 <code>.dwg</code> 丢进 <code>CadPanel\Blocks</code>，面板「图库」页会生成缩略图。图库里右键「打开文件所在位置」可以直接跳到这个文件夹。</p>
     <div class="note"><b>找不到目录？</b>直接复制上面这个路径到资源管理器地址栏回车即可。文件夹名别改，改了面板就找不到插件和图库；要卸载就在控制面板里卸载「CadPanel CAD插件工具箱」。</div>
     <div class="figure">
       <div class="win">
         <div class="bar"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span> CadPanel 安装程序</div>
         <div class="body" style="font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#334155">
-          双击 <b style="color:#006be6">CadPanelSetup.exe</b> → 下一步 → 安装完成<br>
-          <span style="color:#059669">安装完成！插件将随 AutoCAD 自动加载。</span><br>
+          双击 <b style="color:#006be6">CadPanelSetup.exe</b> → 选目录 → 勾选 AutoCAD 版本 → 安装完成<br>
+          <span style="color:#059669">只给勾选的版本加载 CadPanel，其余版本不受影响。</span><br>
           重启 AutoCAD → 命令行: <b style="color:#006be6">PCAD</b> ↵　<span style="color:#059669">← 面板出现在左侧</span>
         </div>
       </div>
