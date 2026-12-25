@@ -2,501 +2,489 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>CadPanel 使用教程 · 图文详解</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 2 24 20'%3E%3Cpath d='M12 3c-4.6 0-8 3.2-8 7.2 0 3.8 3.2 8.3 8 8.3s8-4.5 8-8.3C20 6.2 16.6 3 12 3z' fill='%23facc15' stroke='%23eab308' stroke-width='1.8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/icons.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadPanel 使用教程 · 安装与功能速查</title>
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Segoe UI",sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.75;-webkit-text-size-adjust:100%}
-    .topbar{background:rgba(255,255,255,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(29,29,31,.06);display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 20px;min-height:52px;position:sticky;top:0;z-index:100}
-    .topbar .logo{font-size:1.2rem;font-weight:700;color:#0ea5e9;flex-shrink:0}
-    .topbar a.home{color:#4b5563;text-decoration:none;font-size:13px;padding:5px 12px;border-radius:8px;border:1px solid #d1d5db;flex-shrink:0;white-space:nowrap}
-    .topbar a.home:hover{color:#1f2937;border-color:#10b981}
-    .topbar a.home.active{background:#0ea5e9;border-color:#0ea5e9;color:#fff;pointer-events:none}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Segoe UI",sans-serif;background:#f6f7fb;color:#1e293b;line-height:1.65;-webkit-text-size-adjust:100%}
+    a{text-decoration:none;color:inherit}
+    code{font-family:ui-monospace,Consolas,monospace;background:#f1f5f9;color:#4338ca;padding:1px 6px;border-radius:5px;font-size:12px;font-weight:700}
 
-    .hero{background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:40px 24px 38px;color:#fff;text-align:center;box-shadow:0 8px 32px rgba(99,102,241,.3)}
-    .hero h1{font-size:30px;font-weight:800;letter-spacing:.5px}
-    .hero .head-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap}
-    .hero .head-row p{font-size:14px;opacity:.95;margin:0;line-height:1.7;text-align:left;white-space:nowrap}
-    .hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex-shrink:0}
-    @media(max-width:640px){.hero .head-row{flex-direction:column;gap:14px}.hero .head-row p{text-align:center;white-space:normal}}
-    .hero .cta a,.hero .cta button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:37px;box-sizing:border-box;line-height:1;font-size:13px;font-weight:600;text-decoration:none;padding:0 18px;border-radius:10px;transition:.15s}
-    .hero .cta a.main{background:#fff;color:#4f46e5}
-    .hero .cta a.main:hover{transform:translateY(-1px)}
-    .dl-main{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:37px;box-sizing:border-box;line-height:1;font-size:13px;font-weight:600;text-decoration:none;padding:0 18px;border:0;border-radius:10px;cursor:pointer;background:#fff;color:#4f46e5;font-family:inherit}
-    .dl-main:hover{transform:translateY(-1px)}
-    .ver-tag{display:inline-block;margin-left:2px;padding:2px 7px;border-radius:999px;background:rgba(79,70,229,.10);color:#4f46e5;font-size:11px;font-weight:700;letter-spacing:.2px}
-    .hist{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:14px;padding:10px 16px;margin-bottom:14px;box-shadow:0 6px 24px rgba(29,29,31,.05);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .hist b{font-size:13px;color:#111827}
-    .hist .hitem{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#6b7280}
-    .hist .hitem a{display:inline-block;padding:3px 10px;border-radius:7px;background:#eef2ff;color:#4f46e5;font-weight:600;text-decoration:none;font-size:11.5px}
-    .hist .hitem a:hover{background:#e0e7ff}
+    /* 顶部导航 */
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid #e8eaf0;display:flex;align-items:center;justify-content:space-between;padding:10px 24px}
+    .nav-left{display:flex;align-items:center;gap:6px}
+    .brand{font-weight:800;font-size:15px;color:#4f46e5;margin-right:10px;letter-spacing:.3px}
+    .topbar a.nav{font-size:13px;color:#475569;padding:5px 11px;border-radius:8px}
+    .topbar a.nav:hover{background:#f1f5f9;color:#1e293b}
+    .topbar a.nav.active{background:#eef2ff;color:#4f46e5;font-weight:700}
+    .top-dl{font-size:12.5px;font-weight:700;color:#fff;background:#4f46e5;padding:7px 14px;border-radius:8px}
+    .top-dl:hover{background:#4338ca}
 
-    /* 注册激活演示 */
-    .act{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:14px;padding:13px 16px 12px;margin-bottom:14px;box-shadow:0 10px 34px rgba(29,29,31,.07);scroll-margin-top:70px}
-    .act .hd{display:flex;align-items:center;gap:10px;margin-bottom:3px}
-    .act .hd b{font-size:15px;font-weight:800;color:#111827;letter-spacing:.3px}
-    .act .hd .st{font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:#fef3c7;color:#b45309;box-shadow:inset 0 0 0 1px rgba(245,158,11,.18)}
-    .act .hd .st.on{background:#d1fae5;color:#047857;box-shadow:inset 0 0 0 1px rgba(16,185,129,.25)}
-    .act .desc-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-    .act .desc-row .desc{flex:1;min-width:0;font-size:11.5px;color:#6b7280;line-height:1.7;margin:0}
-    .act .desc-row .desc b{color:#4f46e5;background:#eef2ff;border:1px solid #e0e7ff;border-radius:5px;padding:1px 6px;font-weight:700}
-    .act .desc-row .desc b.days{color:#dc2626;background:#fef2f2;border-color:#fecaca;font-size:12px;padding:1px 6px}
-    .act .grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:10px;align-items:stretch}
-    .act .box{display:flex;flex-direction:column;background:linear-gradient(180deg,#fbfcfe,#f5f8fc);border:1px solid #e8edf4;border-radius:11px;padding:10px 12px}
-    .act .box h4{font-size:11px;color:#6b7280;font-weight:700;letter-spacing:.4px;margin-bottom:5px}
-    .act .flow{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:6px}
-    .act .flow .step{display:flex;align-items:center;gap:7px;font-size:11.5px;line-height:1.35;color:#374151;font-weight:600;background:#fff;border:1px solid #e8edf4;border-radius:8px;padding:6px 9px}
-    .act .flow .step .num{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:9.5px;font-weight:800;flex-shrink:0}
-    .act .flow .arrow{color:#94a3b8;font-size:9px;text-align:center;line-height:1}
-    .act .form{display:flex;flex-direction:column;gap:6px;background:#fbfcfe;border:1px solid #e8edf4;border-radius:11px;padding:10px 12px}
-    .act .form h4{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#374151;font-weight:700;margin:0}
-    .act .form h4 .badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:9.5px;font-weight:800;box-shadow:0 2px 6px rgba(79,70,229,.28)}
-    .act .form input{height:32px;border:1px solid #d1d5db;border-radius:8px;padding:0 10px;font-size:12px;font-family:ui-monospace,Consolas,monospace;color:#1f2937;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
-    .act .form input::placeholder{color:#9ca3af;font-family:inherit}
-    .act .form input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.14)}
-    .act .form input[readonly]{background:#f3f4f6;color:#9ca3af;border-color:#e5e7eb;cursor:not-allowed}
-    .act .form input[readonly]:focus{border-color:#e5e7eb;box-shadow:none}
-    .act .form>button{height:34px;border:0;border-radius:8px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,.28);transition:transform .15s,box-shadow .15s,filter .15s}
-    .act .form>button:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(79,70,229,.34);filter:brightness(1.04)}
-    .act .form>button:active{transform:translateY(0);box-shadow:0 4px 12px rgba(79,70,229,.24)}
-    .act .code-out{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:34px;border:1px dashed #cbd5e1;border-radius:8px;padding:5px 9px;font-size:11.5px;color:#64748b;background:#fff;transition:border-color .2s,background .2s}
-    .act .code-out:empty::before{content:"生成后这里显示注册码，可一键复制";color:#94a3b8;font-size:12px}
-    .act .code-out.has{border-style:solid;border-color:#c7d2fe;background:#eef2ff;animation:codePop .22s ease-out}
-    .act .code-out .rl{font-size:10px;font-weight:700;color:#6366f1;letter-spacing:.5px}
-    .act .code-out code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:800;color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:2px 7px;letter-spacing:.4px;user-select:all}
-    .act .code-out .copy-btn{margin-left:auto;border:0;border-radius:6px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:11.5px;font-weight:700;padding:4px 11px;cursor:pointer;box-shadow:0 3px 10px rgba(79,70,229,.26);transition:transform .15s,filter .15s}
-    .act .code-out .copy-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
-    .act .code-out.err{border-color:#fecaca;background:#fef2f2;color:#dc2626;font-size:12.5px}
-    @keyframes codePop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-    .act .buy-btn{flex-shrink:0;margin-left:auto;border:0;border-radius:7px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.3px;padding:5px 13px;cursor:pointer;box-shadow:0 4px 14px rgba(79,70,229,.28);transition:transform .15s,filter .15s}
-    .act .buy-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
-    .act .buy-btn:active{transform:translateY(0)}
+    /* 顶部简介（紧凑） */
+    .hero{max-width:1060px;margin:20px auto 0;padding:0 20px}
+    .intro-box{background:#fff;border:1px solid #e8eaf0;border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .intro-box h1{font-size:18px;font-weight:800;color:#0f172a;margin-bottom:4px}
+    .intro-box p{font-size:13px;color:#64748b}
+    .intro-box .ins{margin-top:4px;font-size:12px;color:#94a3b8}
+    .btn-primary{display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;flex-shrink:0}
+    .btn-primary:hover{background:#4338ca}
+    .ver-pill{background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+
+    .wrap{max-width:1060px;margin:0 auto;padding:20px 20px 60px}
+
+    /* 快速开始 */
+    .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
+    .sec-head h2{font-size:20px;font-weight:800;color:#0f172a}
+    .sec-head .hint{font-size:12.5px;color:#94a3b8}
+    .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+    .q-card{background:#fff;border:1px solid #e8eaf0;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+    .q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:#eef2ff;color:#4f46e5;font-weight:800;font-size:14px;margin-bottom:10px}
+    .q-card h3{font-size:15.5px;font-weight:800;color:#0f172a;margin-bottom:6px}
+    .q-card p{font-size:13px;color:#64748b;line-height:1.7}
+    .q-cmd{margin-top:10px;display:inline-block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:3px 9px;font-size:12px;color:#334155}
+
+    /* 通用操作范式条 */
+    .rule-strip{background:#fff;border:1px solid #e8eaf0;border-radius:16px;padding:16px 22px;margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .rule-strip .rl-t b{display:block;font-size:14px;color:#0f172a}
+    .rule-strip .rl-t span{font-size:12px;color:#64748b}
+    .steps-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#334155}
+    .steps-line .st{background:#f8fafc;border:1px solid #e2e8f0;padding:6px 12px;border-radius:9px}
+    .steps-line .st b{color:#4f46e5;margin-right:4px}
+    .steps-line .arr{color:#cbd5e1}
+
+    /* 功能工具栏 */
+    .fn-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .cats{display:flex;gap:6px;flex-wrap:wrap}
+    .cat-btn{border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;font-family:inherit}
+    .cat-btn.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+    .search-box{position:relative}
+    .search-box input{width:230px;height:34px;border:1px solid #dbe1ec;border-radius:9px;padding:0 12px 0 32px;font-size:13px;background:#fff;outline:none;font-family:inherit}
+    .search-box input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+    .search-box .mag{position:absolute;left:10px;top:6px;color:#94a3b8;font-size:13px}
+
+    /* 功能卡片网格（一行 4 个紧凑小卡） */
+    .fn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}
+    .fn-card{background:#fff;border:1px solid #e8eaf0;border-radius:11px;padding:11px 12px;box-shadow:0 1px 4px rgba(15,23,42,.03);display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+    .fn-card:hover{border-color:#c7d2fe;box-shadow:0 4px 14px rgba(79,70,229,.07)}
+    .fn-top{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px}
+    .fn-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#eef2ff,#e0f2fe);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+    .fn-title{flex:1;min-width:0}
+    .fn-title h3{font-size:12.5px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:4px;flex-wrap:wrap;line-height:1.4}
+    .fn-card code{font-size:10px;padding:0 4px;font-weight:600}
+    .new-tag{font-size:9px;font-weight:700;color:#047857;background:#d1fae5;padding:0 4px;border-radius:999px}
+    .hot-tag{font-size:9px;font-weight:700;color:#b45309;background:#fef3c7;padding:0 4px;border-radius:999px}
+    .fn-desc{font-size:11px;color:#64748b;line-height:1.5;margin-bottom:6px}
+    .fn-steps{list-style:none;display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:#334155;margin-top:auto}
+    .fn-steps li{display:flex;gap:4px;line-height:1.45}
+    .fn-steps li i{font-style:normal;font-weight:800;color:#6366f1;flex-shrink:0}
+    .fn-tip{margin-top:6px;font-size:10px;color:#92400e;background:#fffbeb;border-radius:5px;padding:3px 6px;line-height:1.4}
+    .no-result{display:none;text-align:center;color:#94a3b8;font-size:13px;padding:28px;background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
+
+    /* 双栏信息卡 */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+    .box-card{background:#fff;border:1px solid #e8eaf0;border-radius:16px;padding:20px 22px}
+    .box-card h3{font-size:15.5px;font-weight:800;color:#0f172a;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .box-card p, .box-card li{font-size:13px;color:#475569}
+    .box-card ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+    .box-card li b{color:#0f172a}
+    .sign-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;font-size:12.5px;color:#334155}
+    .sign-flow span{background:#f8fafc;border:1px solid #e2e8f0;padding:5px 10px;border-radius:8px;font-weight:600}
+    .act-btn{display:inline-block;border:0;border-radius:8px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:12.5px;font-weight:700;padding:8px 16px;cursor:pointer;font-family:inherit}
+
+    /* 第三方小卡 */
+    .third-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .third-card{background:#fff;border:1px solid #e8eaf0;border-radius:13px;padding:14px 16px}
+    .third-card b{font-size:13.5px;color:#0f172a;display:flex;align-items:center;justify-content:space-between}
+    .third-card p{font-size:12px;color:#64748b;margin-top:5px;line-height:1.6}
+    .gray-tag{font-size:10px;color:#64748b;background:#f1f5f9;padding:1px 6px;border-radius:5px;font-weight:600}
+
+    /* FAQ 折叠 */
+    .faq-list{display:flex;flex-direction:column;gap:8px}
+    details.faq{background:#fff;border:1px solid #e8eaf0;border-radius:12px;padding:12px 16px}
+    details.faq summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#1e293b;list-style:none;display:flex;justify-content:space-between;align-items:center}
+    details.faq summary::-webkit-details-marker{display:none}
+    details.faq summary::after{content:"+";color:#94a3b8;font-size:18px;font-weight:400}
+    details.faq[open] summary::after{content:"−"}
+    details.faq p{font-size:12.5px;color:#64748b;margin-top:8px;line-height:1.7}
+
+    /* 版本列表：每行 版本号 | 说明 | 下载按钮 */
+    .ver-card{margin-top:28px;background:#fff;border:1px solid #e8eaf0;border-radius:14px;padding:16px 20px}
+    .ver-card-title{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:8px}
+    .ver-list{display:flex;flex-direction:column}
+    .ver-item{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #f1f5f9}
+    .ver-item b{color:#334155;font-size:13px}
+    .ver-item .v-desc{font-size:12.5px;color:#64748b;line-height:1.6}
+    .v-btn{font-size:12.5px;font-weight:700;color:#4f46e5;background:#eef2ff;border:1px solid #e0e7ff;padding:6px 13px;border-radius:8px;white-space:nowrap}
+    .v-btn:hover{background:#e0e7ff}
+    .foot{text-align:center;color:#94a3b8;font-size:12px;padding:28px 0 0}
+    .foot a{color:#94a3b8;text-decoration:underline}
+
+    /* 打赏弹窗 */
     .buy-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
     .buy-mask.open{display:flex}
-    .buy-dlg{position:relative;width:100%;max-width:430px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 20px 60px rgba(15,23,42,.28);animation:codePop .2s ease-out}
+    .buy-dlg{position:relative;width:100%;max-width:390px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(15,23,42,.28)}
     .buy-dlg h3{font-size:17px;font-weight:800;color:#111827;margin:0 0 6px}
-    .buy-dlg .sub{font-size:12.5px;color:#6b7280;line-height:1.7;margin-bottom:14px}
-    .buy-dlg .qr-box{width:190px;height:190px;margin:0 auto 6px;background:#fff;border:1.5px dashed #cbd5e1;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center}
+    .buy-dlg .qr-box{width:190px;height:190px;margin:12px auto 6px;background:#fff;border:1.5px dashed #cbd5e1;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center}
     .buy-dlg .qr-box img{width:100%;height:100%;display:block}
-    .buy-dlg .qr-cap{text-align:center;font-size:11.5px;color:#94a3b8;margin-bottom:12px}
-    .buy-dlg .buy-sim{width:100%;height:40px;border:0;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,.28);margin-bottom:12px;transition:transform .15s,filter .15s}
-    .buy-dlg .buy-sim:hover{transform:translateY(-1px);filter:brightness(1.05)}
-    .buy-dlg .tips{background:#eef2ff;border:1px solid #e0e7ff;border-radius:10px;padding:10px 12px;font-size:12px;color:#4338ca;line-height:1.7}
-    .buy-dlg .close{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:20px;line-height:1;color:#9ca3af;cursor:pointer;padding:4px 6px}
-    .buy-dlg .close:hover{color:#374151}
-    .act .bind-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;background:linear-gradient(180deg,#fbfcfe,#f5f8fc);border:1px solid #e8edf4;border-radius:11px;padding:9px 12px}
-    .act .bind-bar .bl{font-size:11.5px;font-weight:700;color:#374151;flex-shrink:0}
-    .act .bind-bar code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:800;letter-spacing:1.5px;color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:7px;padding:4px 10px;user-select:all}
-    .act .bind-bar .mini{font-size:11px;line-height:1.4;border:1px solid #d1d5db;background:#fff;color:#4b5563;border-radius:7px;padding:4px 10px;cursor:pointer;transition:background .15s}
-    .act .bind-bar .mini:hover{background:#f3f4f6}
-    .act .bind-bar .mini.home{color:#4f46e5;border-color:#c7d2fe;background:#eef2ff;font-weight:700}
-    .act .bind-bar .mini.home:hover{background:#e0e7ff}
-    .act .bind-bar .bt{flex:1;min-width:0;font-size:11px;color:#9ca3af;line-height:1.6}
-    @media(max-width:640px){.act{padding:20px 16px}.act .grid{grid-template-columns:1fr}.act .desc-row{flex-direction:column;align-items:flex-start}.act .buy-btn{margin-left:0}}
+    .buy-dlg .qr-cap{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:12px}
+    .buy-dlg .buy-sim{width:100%;height:38px;border:0;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px}
+    .buy-dlg .tips{text-align:center;background:#eef2ff;border-radius:9px;padding:8px;font-size:12px;color:#4338ca}
+    .buy-dlg .close{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:22px;color:#9ca3af;cursor:pointer}
 
-    .wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
-    .toc{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:16px;padding:16px 20px;margin-bottom:20px;box-shadow:0 4px 20px rgba(29,29,31,.05)}
-    .toc b{font-size:14px;color:#1f2937}
-    .toc .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-    .toc a{font-size:12.5px;color:#4f46e5;background:#eef2ff;border:1px solid #e0e7ff;border-radius:8px;padding:5px 11px;text-decoration:none}
-    .toc a:hover{background:#e0e7ff}
-
-    section{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:18px;padding:22px 24px;margin-bottom:16px;box-shadow:0 4px 20px rgba(29,29,31,.05);scroll-margin-top:70px}
-    section h2{font-size:19px;font-weight:800;color:#1f2937;display:flex;align-items:center;gap:9px;padding-bottom:12px;border-bottom:2px solid #f0f0f2;margin-bottom:16px}
-    section h2 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#4f46e5;color:#fff;font-size:14px;flex-shrink:0}
-    section h3{font-size:15px;font-weight:700;color:#111827;margin:18px 0 8px;padding-left:10px;border-left:3px solid #10b981}
-    section p{font-size:13.5px;color:#4b5563;margin:8px 0}
-    section ul,section ol{font-size:13.5px;color:#4b5563;margin:8px 0 8px 22px}
-    section li{margin:5px 0;padding-left:2px}
-    code{font-family:ui-monospace,Consolas,monospace;background:#f3f4f6;color:#b91c1c;padding:1px 7px;border-radius:5px;font-size:12.5px;font-weight:600}
-    .tag{display:inline-block;font-size:11px;font-weight:600;color:#4f46e5;background:#e0e7ff;border:1px solid #c7d2fe;padding:1px 8px;border-radius:999px;vertical-align:middle}
-    .note{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:#78350f}
-    .note b{color:#92400e}
-    .ok{background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;color:#065f46}
-    .tree{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:12px 0;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#334155;line-height:1.9;white-space:pre-wrap;word-break:break-all}
-
-    /* 界面示意图 */
-    .figure{background:#fafbfc;border:1px dashed #cbd5e1;border-radius:12px;padding:16px;margin:14px 0}
-    .figure .cap{font-size:12px;color:#94a3b8;text-align:center;margin-top:10px}
-    .win{border:1px solid #cbd5e1;border-radius:9px;background:#fff;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-    .win .bar{background:#f1f5f9;border-bottom:1px solid #e2e8f0;padding:6px 12px;font-size:12px;color:#475569;font-weight:600;display:flex;align-items:center;gap:6px}
-    .win .bar .dots{display:flex;gap:4px}
-    .win .bar .dots i{width:8px;height:8px;border-radius:50%;display:block}
-    .win .body{padding:14px 16px}
-    .panel-mock{display:flex;min-height:210px}
-    .side{width:66px;background:#f8fafc;border-right:1px solid #e2e8f0;padding:8px 0;flex-shrink:0}
-    .side .si{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:10px;color:#64748b}
-    .side .si .ic{width:28px;height:28px;border-radius:8px;background:#e0e7ff;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
-    .side .si.on .ic{background:#4f46e5;color:#fff}
-    .side .si.on{color:#4f46e5;font-weight:700}
-    .content{flex:1;padding:12px 14px;min-width:0}
-    .content .t{font-size:13px;font-weight:700;color:#334155;margin-bottom:10px}
-    .tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-    .tile{border:1px solid #e2e8f0;border-radius:8px;padding:8px 4px;text-align:center;font-size:10px;color:#475569;background:#fff}
-    .tile .ti{width:24px;height:24px;margin:0 auto 4px;border-radius:7px;background:#eef2ff;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-
-    /* 三步流程 */
-    .flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
-    .flow .step{flex:1;min-width:120px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 10px;text-align:center;position:relative}
-    .flow .step .n{width:22px;height:22px;border-radius:50%;background:#10b981;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
-    .flow .step b{display:block;font-size:12.5px;color:#1f2937}
-    .flow .step small{display:block;font-size:11px;color:#94a3b8;margin-top:4px;line-height:1.5}
-    .flow .arw{display:flex;align-items:center;color:#cbd5e1;font-size:18px;flex-shrink:0}
-
-    /* 参数表 */
-    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
-    th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left;vertical-align:top}
-    th{background:#f8fafc;color:#334155;font-weight:600;width:34%}
-    td{color:#4b5563}
-    .yes{color:#059669;font-weight:600}
-
-    /* 标准表格小样 */
-    .sample-tip{background:#fff8e7;border:1px solid #f0b42e;border-radius:10px;padding:12px 14px;margin:12px 0}
-    .sample-tip b{color:#8a5a00;font-size:13px}
-    .sample-tip ul{font-size:12.5px;color:#78350f;margin:6px 0 10px 20px}
-    .demo{display:inline-block;background:#fff;border:1px solid #cbd5e1}
-    .demo .r{display:flex}
-    .demo .c{border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;min-width:66px;padding:4px 8px;font-size:11.5px;color:#444}
-    .demo .c.w100{min-width:100px}
-    .demo .c:last-child{border-right:none}
-    .demo .r:last-child .c{border-bottom:none}
-    .demo .c.h{background:#e8f1ff;color:#006be6;font-weight:700;text-align:center}
-
-    .dl-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:#10b981;color:#fff;border:0;border-radius:9px;text-decoration:none;font-size:13px;font-weight:600;margin-top:6px;cursor:pointer;font-family:inherit}
-    .dl-btn:hover{background:#059669;transform:translateY(-1px)}
-    .foot{text-align:center;color:#9ca3af;font-size:12px;padding:20px 0}
-    @media(max-width:560px){
-      .hero h1{font-size:23px}
-      section{padding:18px 16px}
-      .flow .arw{display:none}
-      .topbar{gap:6px;padding:6px 10px;min-height:44px}
-      .topbar .logo{font-size:1rem}
-      .topbar a.home{font-size:12px;padding:4px 8px}
+    @media(max-width:960px){
+      .fn-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:760px){
+      .fn-grid,.two-col,.third-grid{grid-template-columns:1fr}
+      .search-box input{width:100%}
+      .search-box{width:100%}
+      .top-dl{display:none}
     }
   </style>
 </head>
 <body>
 <div class="topbar">
-  <a class="home" href="../index.html">首页</a>
-  <a class="home active" href="found.html">发现</a>
-  <a class="home" href="toolbox.html">工具箱</a>
-  <a class="home" href="guanyu.html">关于</a>
+  <div class="nav-left">
+    <span class="brand">CadPanel</span>
+    <a class="nav active" href="../index.html">首页</a>
+  </div>
+  <a class="top-dl" href="../Resources/CadPanelSetup.exe?v=fix202612251845">下载 v1.1.1</a>
 </div>
 
 <div class="hero">
-  <h1>CadPanel 使用教程</h1>
-  <div class="head-row">
-    <p>从安装到上手，讲清 CadPanel 怎么装、怎么开、每个插件怎么用。</p>
-    <div class="cta">
-      <a class="dl-main" href="../Resources/CadPanelSetup.exe?v=fix202612251845">⬇ 下载 CadPanel <span class="ver-tag">v1.1.1</span></a>
+  <div class="intro-box">
+    <div>
+      <h1>CadPanel 使用说明</h1>
+      <p>CadPanel 是装在 AutoCAD 里的工具面板，打开后点图标就能用下面各个功能。</p>
+      <div class="ins">安装：双击安装包按提示装完，重开 CAD 后在菜单栏点 CadPanel → 主面板（或输入命令 <code>PCAD</code>）即可打开。</div>
     </div>
+    <a class="btn-primary" href="../Resources/CadPanelSetup.exe?v=fix202612251845">下载安装版 <span class="ver-pill">v1.1.1</span></a>
   </div>
 </div>
 
 <div class="wrap">
-  <div class="act" id="activate">
-    <div class="hd"><b>每周签到</b></div>
-    <div class="desc-row">
-      <div class="desc">免费使用全部工具，无需注册码——每周从 CAD「<b>CadPanel → 注册与激活</b>」窗口点「打开主页」，停留 3 秒即完成本周签到</div>
-      <button class="buy-btn" type="button" onclick="openBuy()">打赏作者</button>
+  <!-- 通用规则 -->
+  <div class="rule-strip">
+    <div class="rl-t">
+      <b>所有插件统一三步</b>
+      <span>点图标只弹窗口，不自动改图；核对已选数量后再执行</span>
     </div>
-  </div>
-  <div class="hist">
-    <b>历史版本</b>
-    <span class="hitem">v1.0.0（首个正式版：不含视口整体缩放，其余与新版一致）<a href="../Resources/CadPanelSetup_v1.0.0.exe?v=fix202612251845">下载 v1.0.0 安装版</a></span>
-  </div>
-  <div class="hist" style="display:block;padding-top:9px;padding-bottom:9px">
-    <b>更新说明</b>
-    <div style="margin-top:4px;font-size:12px;color:#6b7280;line-height:1.85">
-      <div><b style="color:#111827">v1.1.1</b>：优化自动升级流程（自动等待 CAD 退出再安装、装完提示成功、升级安装包用完自动删除不占空间）</div>
-      <div><b style="color:#111827">v1.1.0</b>：新增「视口整体缩放」（布局空间内视口与图框、文字等元素同基点等比缩放）</div>
-      <div><b style="color:#111827">v1.0.0</b>：首个正式版（支持注册与激活/每周签到、自动检查更新、安装可选 AutoCAD 版本；不含视口整体缩放）</div>
-    </div>
-  </div>
-  <div class="toc">
-    <b>目录 · 点标题直接跳</b>
-    <div class="links">
-      <a href="#install">① 安装与打开</a>
-      <a href="#panel">② 面板五大入口</a>
-      <a href="#flow">③ 通用操作三步</a>
-      <a href="#plot">④ 批量打印</a>
-      <a href="#table">⑤ 表格导入导出</a>
-      <a href="#tools">⑥ 常用插件</a>
-      <a href="#nest">⑦ 套材三件套</a>
-      <a href="#mcp">⑧ AI 驱动 CAD</a>
-      <a href="#license">⑨ 每周签到</a>
-      <a href="#faq">⑩ 常见问题</a>
+    <div class="steps-line">
+      <span class="st"><b>①</b>点磁贴弹窗口</span><span class="arr">→</span>
+      <span class="st"><b>②</b>点「选择对象」去图纸框选</span><span class="arr">→</span>
+      <span class="st"><b>③</b>弹回后点「执行」</span>
     </div>
   </div>
 
-  <!-- ① 安装 -->
-  <section id="install">
-    <h2><span class="num">1</span>安装与打开面板</h2>
-    <h3>第一步：运行安装程序</h3>
-    <p>双击 <code>CadPanelSetup.exe</code>，按提示点「下一步」。默认装到 <code>%APPDATA%\CadPanel</code>（免管理员）；想装到别的盘就自己选目录。接着会出现 <b>「选择 AutoCAD 版本」</b> 页，勾选要启用 CadPanel 的 CAD 版本，只给勾选的版本写加载项，未勾选的版本不受影响。装完完全关闭 CAD 再重新打开即可。</p>
-    <p>装好以后别删安装目录，也别单独挪动 <code>Contents\CadPanel.dll</code>，CAD 启动时要按这个路径自动加载。若「选择 AutoCAD 版本」页是空的，先把要装的 CAD 版本启动一次，再重跑安装程序。</p>
-    <h3>第三步：重启 CAD，打开面板</h3>
-    <p>重启 AutoCAD 后，菜单栏会出现 <code>CadPanel</code>。点 <b>主面板</b>，或命令行输 <code>PCAD</code> 回车，功能面板就出来了（默认停靠在左侧）。需要在线帮助时点 <b>使用帮助</b>，或输 <code>HOMECAD</code>。</p>
-    <h3>第四步：插件放哪、图库放哪、说明在哪</h3>
-    <p>安装程序建出来的是 <code>%APPDATA%\CadPanel</code>（或你自选的安装目录），里面 <code>Contents</code> / <code>Plugins</code> / <code>Blocks</code> 三个文件夹。<b>不要只拷走 CadPanel.dll</b>，面板靠主程序所在的相对路径去找插件和图库。目录长这样（路径只是举例，按你实际位置找）：</p>
-    <div class="tree">%APPDATA%\CadPanel\
-├─ PackageContents.xml ← 安装配置文件，别动
-├─ Contents\          ← 主程序和升级器，别动、别单独挪
-├─ Plugins\           ← 你的插件放这里；插件使用说明.txt 就在这个文件夹里
-└─ Blocks\            ← 你的图库 DWG 放这里</div>
-    <p><b>放插件：</b>把 <code>.dll / .lsp / .vlx</code> 等丢进 <code>CadPanel\Plugins</code>，面板「插件」页会自动列出。<b>包里的「插件使用说明.txt」也在这个文件夹里</b>——网页只讲大致规则，想看完整命名和加载说明，必须打开这个文件夹才能看到。</p>
-    <p><b>放图库：</b>把图块 <code>.dwg</code> 丢进 <code>CadPanel\Blocks</code>，面板「图库」页会生成缩略图。图库里右键「打开文件所在位置」可以直接跳到这个文件夹。</p>
-    <div class="note"><b>找不到目录？</b>直接复制上面这个路径到资源管理器地址栏回车即可。文件夹名别改，改了面板就找不到插件和图库；要卸载就在控制面板里卸载「CadPanel CAD插件工具箱」。</div>
-    <div class="figure">
-      <div class="win">
-        <div class="bar"><span class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span> CadPanel 安装程序</div>
-        <div class="body" style="font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#334155">
-          双击 <b style="color:#006be6">CadPanelSetup.exe</b> → 选目录 → 勾选 AutoCAD 版本 → 安装完成<br>
-          <span style="color:#059669">只给勾选的版本加载 CadPanel，其余版本不受影响。</span><br>
-          重启 AutoCAD → 命令行: <b style="color:#006be6">PCAD</b> ↵　<span style="color:#059669">← 面板出现在左侧</span>
-        </div>
-      </div>
-      <div class="cap">图 1-1　双击安装程序装完，重启 CAD 后输 PCAD 打开面板</div>
+  <!-- 功能卡片 -->
+  <div id="fn" style="scroll-margin-top:72px">
+    <div class="sec-head">
+      <h2>功能用法速查</h2>
+      <span class="hint">点分类筛选，或直接搜命令</span>
     </div>
-    <div class="note"><b>说明：</b><code>NETLOAD</code> / <code>APPLOAD</code> 只是临时手动加载，不是正常安装方式。按上面双击装好后，以后开 CAD 自动加载，不用再输这些命令。要卸载就在控制面板里卸载「CadPanel CAD插件工具箱」。</div>
-  </section>
-
-  <!-- ② 面板 -->
-  <section id="panel">
-    <h2><span class="num">2</span>面板五大入口</h2>
-    <p>面板左侧竖排五个图标，从上到下依次是：<b>搜索、插件、图库、文件管理、外部链接</b>。点哪个就切到哪一页。</p>
-    <div class="figure">
-      <div class="win">
-        <div class="bar">CadPanel 功能面板</div>
-        <div class="panel-mock">
-          <div class="side">
-            <div class="si"><span class="ic">🔍</span>搜索</div>
-            <div class="si on"><span class="ic">🧩</span>插件</div>
-            <div class="si"><span class="ic">📚</span>图库</div>
-            <div class="si"><span class="ic">📁</span>文件</div>
-            <div class="si"><span class="ic">🔗</span>链接</div>
-          </div>
-          <div class="content">
-            <div class="t">插件列表 · 点磁贴加载</div>
-            <div class="tile-grid">
-              <div class="tile"><div class="ti">🖨</div>批量打印</div>
-              <div class="tile"><div class="ti">📐</div>表格导入</div>
-              <div class="tile"><div class="ti">📊</div>表格导出</div>
-              <div class="tile"><div class="ti">🔢</div>编号</div>
-              <div class="tile"><div class="ti">Σ</div>框选统计</div>
-              <div class="tile"><div class="ti">📋</div>拷贝布局</div>
-            </div>
-          </div>
-        </div>
+    <div class="fn-bar">
+      <div class="cats" id="cats">
+        <button class="cat-btn on" data-cat="all">全部</button>
+        <button class="cat-btn" data-cat="plot">打印与布局</button>
+        <button class="cat-btn" data-cat="table">表格与标注</button>
+        <button class="cat-btn" data-cat="dwg">图纸处理</button>
+        <button class="cat-btn" data-cat="nest">套材与 AI</button>
       </div>
-      <div class="cap">图 2-1　左侧五个入口 + 插件磁贴列表</div>
-    </div>
-    <ul>
-      <li><b>搜索</b>：一个框搜插件和图库，输关键字直接定位。</li>
-      <li><b>插件</b>：自动扫描插件目录，磁贴上写着插件名和命令名，点一下就加载。</li>
-      <li><b>图库</b>：图块自动生成缩略图，拖拽插入当前图纸，双击打开；能把图上选中的图元一键存进图库。</li>
-      <li><b>文件管理</b>：常用文件 / 文件夹快捷方式，一键打开，删除走回收站可还原。</li>
-      <li><b>外部链接</b>：AI 驱动 CAD（MCP）的服务开关和设置入口。</li>
-    </ul>
-  </section>
-
-  <!-- ③ 三步范式 -->
-  <section id="flow">
-    <h2><span class="num">3</span>所有插件通用：操作三步</h2>
-    <p>这是整个插件体系最重要的规矩——<b>点图标只弹页面，绝不偷偷执行命令</b>。干活前一定是你亲自按了「执行」。每个插件都按这套流程走：</p>
-    <div class="figure">
-      <div class="flow">
-        <div class="step"><div class="n">1</div><b>点图标</b><small>点左侧插件磁贴<br>弹出操作窗口</small></div>
-        <div class="arw">➜</div>
-        <div class="step"><div class="n">2</div><b>选对象</b><small>窗口里点「选择对象」<br>窗口收起 → 去图纸框选 → 弹回</small></div>
-        <div class="arw">➜</div>
-        <div class="step"><div class="n">3</div><b>执行</b><small>确认无误后点「执行」<br>才真正写入图纸</small></div>
+      <div class="search-box">
+        <span class="mag">🔍</span>
+        <input id="kw" type="text" placeholder="搜索：如 打印、表格、VPSCALE">
       </div>
-      <div class="cap">图 3-1　统一交互流程：弹页面 → 选对象 → 执行</div>
     </div>
-    <div class="ok"><b>好习惯：</b>选完对象窗口会弹回来显示「已选 N 个」，先核对数量对不对，再点执行。选错了点「重新框选」重来，图纸一个字都不会被改。</div>
-  </section>
 
-  <!-- ④ 批量打印 -->
-  <section id="plot">
-    <h2><span class="num">4</span>批量打印（BPPDF）<span class="tag">最常用</span></h2>
-    <p>一次识别整张图里的所有图框，自动匹配纸张、自动分页，合并输出成一个 PDF。模型空间和每个布局都能扫到。</p>
-    <h3>操作步骤</h3>
-    <ol>
-      <li>点「批量打印」磁贴，弹出窗口。</li>
-      <li>设置纸张（如 A0）、打印样式（如 <code>美院线型.ctb</code>）、方向、着色、质量；按需勾「打印对象线宽」「使用透明度打印」「按样式打印」。</li>
-      <li>点「框选图框」→ 窗口收起 → 在图纸上框选要打的图框 → 弹回，列表显示已选数量，可按图号排序。</li>
-      <li>选输出目录，点「开始打印」。打完去目录里取合并好的 PDF。</li>
-    </ol>
-    <div class="figure">
-      <div class="win">
-        <div class="bar">批量打印 · BPPDF</div>
-        <div class="body">
-          <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:12.5px;color:#475569;margin-bottom:10px">
-            <span>纸　张：<b style="color:#006be6">A0</b></span><span>方　向：<b>按图框自动</b></span><br>
-            <span>打印样式：<b style="color:#006be6">美院线型.ctb</b></span><span>着色：<b>按显示</b></span><br>
-            <span>质　量：<b>常规</b></span><span>DPI：<b>300</b></span>
-          </div>
-          <div style="font-size:11.5px;color:#64748b;margin-bottom:8px">☑ 打印对象线宽　☐ 使用透明度打印　☑ 按样式打印</div>
-          <div style="border-top:1px dashed #e2e8f0;padding-top:8px;font-size:12px;color:#334155">已选图框：24F 平面 / 25F 平面 / 26F 平面 …　共 <b style="color:#10b981">28</b> 个</div>
-        </div>
+    <div class="fn-grid" id="fnGrid">
+      <div class="fn-card" data-cat="plot">
+        <div class="fn-top"><div class="fn-ico">🖨️</div><div class="fn-title"><h3>批量打印 <code>BPPDF</code> <span class="hot-tag">最常用</span></h3></div></div>
+        <p class="fn-desc">自动识别图纸里的图框，匹配纸张并合并输出成一个 PDF。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>设好纸张、打印样式（.ctb）、方向（可选「按图框自动」）。</span></li>
+          <li><i>2</i><span>点「框选图框」在图上框选要打印的图框。</span></li>
+          <li><i>3</i><span>选好输出目录，点「开始打印」。</span></li>
+        </ul>
+        <div class="fn-tip">只框真正的图框外框，别把目录表/材料表框进去（小格子会被误认成图框）。</div>
       </div>
-      <div class="cap">图 4-1　参数区两列对齐，图框列表显示已选数量</div>
-    </div>
-    <h3>参数怎么填（对照 CAD 原生打印对话框）</h3>
-    <table>
-      <tr><th>纸张</th><td>选 A0/A1 等；「自动（匹配图纸）」按图框尺寸自动定</td></tr>
-      <tr><th>打印样式</th><td>选 <code>.ctb</code> / <code>.stb</code> 样式表；图纸模式和样式类型不符会自动纠正</td></tr>
-      <tr><th>方向</th><td>「按图框自动」是本插件功能（图框宽 &gt; 高用横向）；其余同 CAD 图形方向</td></tr>
-      <tr><th>着色 / 质量 / DPI</th><td>同 CAD 着色打印设置；只对三维着色部分有效，纯二维线框图不受影响。DPI 只在质量选「自定义」时可改</td></tr>
-      <tr><th>打印对象线宽</th><td>按图层 / 对象设置的线宽出图</td></tr>
-      <tr><th>按样式打印</th><td>勾选＝启用上面选的样式表；取消＝不套样式按原色打印</td></tr>
-    </table>
-    <div class="note"><b>注意：</b>目录表、材料表这类整页都是小格子的图，别框进去——表格线会被误认成图框，打出几百页垃圾 PDF。只框真正的图框（外框线）。</div>
-  </section>
 
-  <!-- ⑤ 表格 -->
-  <section id="table">
-    <h2><span class="num">5</span>表格导入 / 导出</h2>
-    <p><b>表格导入（TBLIMPORT）</b>把 Excel 图纸目录写成 CAD 表格并自动分页；<b>表格导出（TBLEXPORT）</b>反过来，把 CAD 表格读成 Excel。两者都是「图纸一个字不改，数据 1:1 原样」。</p>
-    <h3>表格导入四步</h3>
-    <ol>
-      <li>点「① 框选参考表格」→ 去CAD 框一张已有的表格 → 弹回，读出列宽、行高、字高。</li>
-      <li>点「② 选 Excel 文件」→ 选要导入的 <code>.xlsx</code>。</li>
-      <li>填「③ 每页行数」，页数自动算好。</li>
-      <li>点「④ 生成表格」→ 去图上点插入点，各页依次排开。</li>
-    </ol>
-    <h3>表格导出两步</h3>
-    <ol>
-      <li>点「① 框选 CAD 表格」→ 框选原生 TABLE 或线条+文字拼的表格 → 弹回显示识别到几行几列。</li>
-      <li>点「② 导出 Excel」→ 选保存位置，生成 <code>.xlsx</code>。</li>
-    </ol>
-    <h3>标准表格样式（照这个改，识别一般不会出问题）</h3>
-    <div class="sample-tip">
-      <b>用 Excel 整理源表时，按下面 5 条来：</b>
+      <div class="fn-card" data-cat="plot">
+        <div class="fn-top"><div class="fn-ico">🔍</div><div class="fn-title"><h3>视口整体缩放 <code>VPSCALE</code> <span class="new-tag">v1.1.1</span></h3></div></div>
+        <p class="fn-desc">布局图框缩小时，视口和图框、文字、线条等布局元素一起等比缩放。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>在布局空间点「视口整体缩放」磁贴。</span></li>
+          <li><i>2</i><span>框选要缩放的对象（视口 + 图框文字等），以包围盒中心为基点。</span></li>
+          <li><i>3</i><span>输入缩放倍数确认：视口显示内容同步缩放，视角与锁定状态不变。</span></li>
+        </ul>
+        <div class="fn-tip">只在布局空间可用（模型空间不可用）；无需手动解锁视口，锁定状态保持不变。</div>
+      </div>
+
+      <div class="fn-card" data-cat="plot">
+        <div class="fn-top"><div class="fn-ico">📋</div><div class="fn-title"><h3>拷贝布局 <code>LAYOUTCOPY</code></h3></div></div>
+        <p class="fn-desc">把当前图纸的布局完整复制到另一张 DWG：模型图元、视口、图框标注一起搬。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>打开源图和目标图，运行拷贝布局并选好源布局与目标布局。</span></li>
+          <li><i>2</i><span>自动处理视口相机与模型内容对齐；如有重叠会整体避让到新位置。</span></li>
+          <li><i>3</i><span>要把模型图元移回重叠处时，用 <code>LMOVE</code> 移动，视口会自动跟随平移。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="plot">
+        <div class="fn-top"><div class="fn-ico">👁️</div><div class="fn-title"><h3>未显示标记 <code>VPHIDDEN</code></h3></div></div>
+        <p class="fn-desc">找出模型里存在、但布局视口内没有显示出来的图元。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>在布局里框选视口，点「标记未显示」。</span></li>
+          <li><i>2</i><span>模型中未在这些视口显示的实体会被粗红框圈出，不改原图数据。</span></li>
+          <li><i>3</i><span>需要永久保留框线时，再点「生成到图纸」。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="table">
+        <div class="fn-top"><div class="fn-ico">📥</div><div class="fn-title"><h3>表格导入 <code>TBLIMPORT</code></h3></div></div>
+        <p class="fn-desc">把 Excel 目录按现有 CAD 表格的样式写成新表格，自动分页排开。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>「① 框选参考表格」：框一张图上的表格，读出列宽行高字高。</span></li>
+          <li><i>2</i><span>「② 选 Excel 文件」选 .xlsx，填「③ 每页行数」。</span></li>
+          <li><i>3</i><span>点「④ 生成表格」，在图上点插入位置即可。</span></li>
+        </ul>
+        <div class="fn-tip">Excel 第 1 行放表头、第 2 行起放数据；不要合并单元格或筛选隐藏行。</div>
+      </div>
+
+      <div class="fn-card" data-cat="table">
+        <div class="fn-top"><div class="fn-ico">📤</div><div class="fn-title"><h3>表格导出 <code>TBLEXPORT</code></h3></div></div>
+        <p class="fn-desc">把 CAD 里的表格反向导出成 Excel，不需要电脑安装 Office。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>点「① 框选 CAD 表格」：原生表格或线条+文字表格都可以。</span></li>
+          <li><i>2</i><span>弹回确认识别到的行列数，点「② 导出 Excel」选保存位置。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="table">
+        <div class="fn-top"><div class="fn-ico">🔢</div><div class="fn-title"><h3>编号 <code>NUMGEN</code></h3></div></div>
+        <p class="fn-desc">按「前缀 + 数字 + 后缀」批量生成编号，也可批量替换已有编号。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>设前缀、起始号、位数、后缀，可拾取图上文字继承字体字高。</span></li>
+          <li><i>2</i><span>点「开始编号」逐个点击放置，自动生成下一个序号。</span></li>
+          <li><i>3</i><span>框选已有文字可批量替换内容，原文字格式不变。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="table">
+        <div class="fn-top"><div class="fn-ico">∑</div><div class="fn-title"><h3>框选统计 <code>NUMSUM</code></h3></div></div>
+        <p class="fn-desc">框选一批文字数字或闭合图形，快速求和、统计面积。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>框选图纸区域，窗口自动算出数值合计或面积合计。</span></li>
+          <li><i>2</i><span>面积可按需改系数，点「标注到图纸」才把结果写到图上。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="dwg">
+        <div class="fn-top"><div class="fn-ico">🆚</div><div class="fn-title"><h3>图纸对比 <code>DWGCOMPARE</code></h3></div></div>
+        <p class="fn-desc">把两张图叠加比差异，用颜色一眼分清哪里改过。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>分别选「图 1」和「图 2」，点开始对两张图叠加比对。</span></li>
+          <li><i>2</i><span>灰色＝两图相同；蓝色＝只有图 1 有；黄色＝只有图 2 有。</span></li>
+        </ul>
+        <div class="fn-tip">只改显示颜色并叠加预览，不会修改两张原始图纸的数据。</div>
+      </div>
+
+      <div class="fn-card" data-cat="dwg">
+        <div class="fn-top"><div class="fn-ico">📎</div><div class="fn-title"><h3>合并 <code>DWGMERGE</code></h3></div></div>
+        <p class="fn-desc">把多张 DWG 图纸合并到一张图里，原文件不动。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>添加或框选要合并的图纸文件列表。</span></li>
+          <li><i>2</i><span>确认排列位置后开始合并，另存为新文件。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="dwg">
+        <div class="fn-top"><div class="fn-ico">✂️</div><div class="fn-title"><h3>框选抠图 <code>KQ</code></h3></div></div>
+        <p class="fn-desc">只把框选范围内的图元摘出来，跨界线条按边界真裁剪。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>点磁贴后在图上框出要抠取的范围。</span></li>
+          <li><i>2</i><span>线条等曲线按边界裁剪；块跨界时整块保留，避免块被破坏。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="dwg">
+        <div class="fn-top"><div class="fn-ico">🧮</div><div class="fn-title"><h3>示例计数 <code>SCOUNT</code></h3></div></div>
+        <p class="fn-desc">点一个样板对象，数出同一范围内有多少个同类对象。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>先框一个统计范围，再点选其中一类对象（如某块或某文字）。</span></li>
+          <li><i>2</i><span>范围内所有同类对象高亮并显示数量，可减选排除误统计的项。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="nest">
+        <div class="fn-top"><div class="fn-ico">🟦</div><div class="fn-title"><h3>矩形套材 <code>NESTCUT</code></h3></div></div>
+        <p class="fn-desc">板材开料自动排版，最大化利用率、省板材。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>框选所有零件矩形，再框大板或填板材宽高。</span></li>
+          <li><i>2</i><span>填套数开始排版，看利用率和预览，满意再画到图上。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="nest">
+        <div class="fn-top"><div class="fn-ico">🧩</div><div class="fn-title"><h3>异形套材 <code>SHAPENEST</code></h3></div></div>
+        <p class="fn-desc">不规则异形轮廓零件自动排进大板，尺寸 1:1 不缩放。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>框选异形闭合零件，选择目标大板或输入板宽板高。</span></li>
+          <li><i>2</i><span>排版完成后预览落位；画到图纸前零件原图保持不动。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="nest">
+        <div class="fn-top"><div class="fn-ico">📏</div><div class="fn-title"><h3>分割排版 <code>IRNEST</code></h3></div></div>
+        <p class="fn-desc">按分割规则把零件排布到大板上并核算利用率。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>框零件 → 选大板（或填尺寸）→ 设置套数。</span></li>
+          <li><i>2</i><span>确认排版结果后写入图纸，原位保留零件副本，可 Ctrl+Z 撤销。</span></li>
+        </ul>
+      </div>
+
+      <div class="fn-card" data-cat="nest">
+        <div class="fn-top"><div class="fn-ico">🤖</div><div class="fn-title"><h3>AI 驱动 CAD <code>MCP</code></h3></div></div>
+        <p class="fn-desc">让支持 MCP 的 AI 助手直接帮你画图、标注、查图层、批量操作。</p>
+        <ul class="fn-steps">
+          <li><i>1</i><span>点面板左侧「外部链接」图标，点「启动服务」。</span></li>
+          <li><i>2</i><span>在 AI 客户端 MCP 配置里填地址 <code>http://127.0.0.1:8110/mcp</code>。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="no-result" id="noResult">没找到匹配的功能，换个关键词试试（也可以直接搜命令名，如 BPPDF）</div>
+  </div>
+
+  <!-- 签到与目录 -->
+  <div class="two-col">
+    <div class="box-card">
+      <h3>⭐ 每周签到（免费使用说明）</h3>
+      <p>CadPanel 全部工具免费，不需要注册码。每周花 3 秒逛一次主页即可：</p>
+      <div class="sign-flow">
+        <span>CAD 菜单「CadPanel → 注册与激活」</span>→<span>点「打开主页」</span>→<span>停留 3 秒完成</span>
+      </div>
+      <p style="margin-bottom:12px">忘了签只会弹窗提醒，不影响功能。更新也在「注册与激活」窗口里自动提示，点「升级」一键完成。</p>
+      <button class="act-btn" type="button" onclick="openBuy()">打赏支持作者</button>
+    </div>
+    <div class="box-card">
+      <h3>📁 目录与卸载</h3>
       <ul>
-        <li>第 1 行＝表头，每列都写标题</li>
-        <li>第 2 行起＝数据，序号从 1 连续</li>
-        <li>不要合并单元格</li>
-        <li>不要筛选 / 隐藏行</li>
-        <li>不要右侧多余空列</li>
+        <li><b>安装目录</b>：默认 <code>%APPDATA%\CadPanel</code>，里面有 <code>Contents</code>、<code>Plugins</code>、<code>Blocks</code> 三个文件夹，别单独挪动或删除。</li>
+        <li><b>加自己的插件</b>：把 <code>.dll / .lsp / .vlx</code> 放进 <code>Plugins</code>，文件名括号里带命令名，如 <code>名称(ABC).dll</code>，面板自动列出。</li>
+        <li><b>加图库 DWG</b>：放进 <code>Blocks</code>，「图库」页自动生成缩略图，拖拽即可插入图纸。</li>
+        <li><b>卸载</b>：在 Windows「控制面板 / 设置 → 应用」里卸载 <b>CadPanel CAD插件工具箱</b> 即可，不要只删文件夹。</li>
       </ul>
-      <div class="demo">
-        <div class="r"><div class="c h">序号</div><div class="c h">图号</div><div class="c h w100">图名</div><div class="c h">备注</div></div>
-        <div class="r"><div class="c">1</div><div class="c">饰施-101</div><div class="c w100">一层平面图</div><div class="c"></div></div>
-        <div class="r"><div class="c">2</div><div class="c">饰施-102</div><div class="c w100">二层平面图</div><div class="c">更换</div></div>
+    </div>
+  </div>
+
+  <!-- 附带工具 -->
+  <div style="margin-top:28px">
+    <div class="sec-head">
+      <h2>随包附带的第三方小工具</h2>
+      <span class="hint">非本插件开发，重要图纸用前请先备份</span>
+    </div>
+    <div class="third-grid">
+      <div class="third-card">
+        <b>贱人工具箱 <span class="gray-tag">命令 Y</span></b>
+        <p>点磁贴加载进 CAD，在命令行输入 <code>Y</code> 调出工具箱菜单，按菜单内提示使用。</p>
+      </div>
+      <div class="third-card">
+        <b>Z 轴归零 <span class="gray-tag">命令 FLT</span></b>
+        <p>点磁贴自动运行 <code>FLT</code>，按提示确认后把选中对象压平到 Z=0；不满意输 <code>U</code> 撤销。</p>
+      </div>
+      <div class="third-card">
+        <b>参照路径修复 <span class="gray-tag">外部脚本</span></b>
+        <p>点磁贴弹出 PowerShell 路径修复窗口，会重启 CAD 并批量修改保存参照路径，<b>务必先备份 DWG</b>。</p>
       </div>
     </div>
-    <div class="note"><b>为什么：</b>合并标题行、筛选隐藏行、序号不从 1 开始、右侧多余空列，都会让程序把标题当数据、把空列当有效列，导出来的表格就会错位。导入 / 导出窗口顶部都有这张示意图可以随时对照。</div>
-  </section>
-
-  <!-- ⑥ 常用插件 -->
-  <section id="tools">
-    <h2><span class="num">6</span>常用插件速查</h2>
-    <p>全部按第 3 节的三步走：点磁贴弹页面 → 选对象 → 执行。下面只列各自干什么、注意什么。</p>
-    <table>
-      <tr><th>插件（命令）</th><th>作用与要点</th></tr>
-      <tr><td><b>编号</b> <code>NUMGEN</code></td><td>按前缀＋编号＋后缀批量生成编号，一次点「开始编号」全部生成；可拾取已有文字继承字体字高，自动避开不重叠；框选已有文字可批量替换内容，格式不变。</td></tr>
-      <tr><td><b>框选统计</b> <code>QSUM</code></td><td>框选一堆文字和闭合区域 → 数字求和、面积统计。面积可改系数，「标注到图纸」才写图；数字只读。</td></tr>
-      <tr><td><b>拷贝布局</b> <code>LAYOUTCOPY</code></td><td>把一个布局的模型实体＋视口＋标注完整复制到另一个 DWG 的对应布局。复制后用 <code>LMOVE</code> 移动模型实体，各布局视口会同步平移相同距离（程序会切到视口所在布局写入相机再切回，避免写入被 CAD 旧视图缓存覆盖）；注意要用本插件的 <code>LMOVE</code> 移动，CAD 原生 <code>MOVE</code> 视口不会跟。</td></tr>
-      <tr><td><b>图纸对比</b> <code>DWGCOMPARE</code></td><td>两张图叠加比差异：相同灰色、仅图1蓝色、仅图2黄色。不改动原图。</td></tr>
-      <tr><td><b>未显示标记</b> <code>VPHIDDEN</code></td><td>布局里框选视口 → 点「标记未显示」，模型里凡是不在这些视口显示的实体用粗红矩形圈出。只画临时标记不删不改数据；缩放平移后标记自动重画，需要真框可点「生成到图纸」。</td></tr>
-      <tr><td><b>合并</b> <code>DWGMERGE</code></td><td>多张 DWG 合并到一张，跨文档用独立数据库处理，原图不动。</td></tr>
-      <tr><td><b>框选抠图</b> <code>KQ</code></td><td>框选范围内的图元连同跨界部分整块抠出，曲线按边界真裁剪。</td></tr>
-      <tr><td><b>示例计数</b> <code>SCOUNT</code></td><td>框一个范围，点其中一类对象，同类全部高亮并统计数量；减选可去掉某类。</td></tr>
-      <tr><td><b>房间区域识别</b></td><td>点一根完成面线段，自动匹配同图层 / 同颜色 / 同线型的线段并生成封闭区域轮廓，原图零修改。</td></tr>
-    </table>
-    <h3>附带的第三方插件（不是我们开发的）</h3>
-    <p>下面几个是随包附带的现成工具，CadPanel 只负责<b>加载</b>，功能、命令和会不会改图都由原作者决定。点磁贴不等于我们已经替你验证过，改图前先备份。</p>
-    <table>
-      <tr><th>文件</th><th>怎么用</th></tr>
-      <tr><td><b>贱人工具箱</b> <code>(y).VLX</code></td><td>编译型 AutoLISP 工具箱合集。点面板磁贴只是把它 <code>load</code> 进 CAD；加载后命令行输 <code>Y</code> 调出它的菜单，里面各功能按原工具箱自己的提示用。</td></tr>
-      <tr><td><b>Z 轴归零</b> <code>(flt).lsp</code></td><td>经典 FLATTEN.LSP（Mark Middlebrook 原作，邱枫汉化）。点磁贴加载后自动执行 <code>FLT</code>：问「是否继续」时输 <code>Y</code>，再选对象（直接回车＝全图），把选中对象的 Z 坐标和厚度归零。处理完会报数量，不满意输 <code>U</code> 撤销。块内部嵌套的对象不处理。</td></tr>
-      <tr><td><b>参照路径修复</b> <code>.ps1</code></td><td>外部 PowerShell 工具，<b>不是 CAD 命令</b>。点磁贴会用 PowerShell 打开「AutoCAD XREF 批量路径修复工具」窗口：依次选图纸文件夹、模型文件夹、<code>acad.exe</code>，按需勾递归，点「开始修复」。注意它会<b>关闭同路径正在运行的 CAD</b>、后台启动 AutoCAD、批量改外部参照路径并<b>保存 DWG</b>，先备份图纸。</td></tr>
-      <tr><td><b>插件使用说明.txt</b></td><td>包内自带的说明文件，讲支持哪些格式、文件名怎么取命令。自己往 <code>Plugins</code> 文件夹放第三方插件时按这个规则命名。</td></tr>
-    </table>
-    <div class="note"><b>自己加插件：</b>把第三方插件放进 <code>CadPanelPublish\Plugins</code>（和 <code>插件使用说明.txt</code> 同一个文件夹），面板会自动列出。文件名括号里写命令，如 <code>某某命令(ABC).dll</code>；点磁贴只负责加载，加载后怎么用看原作者文档，CadPanel 不改它的行为。</div>
-  </section>
-
-  <!-- ⑦ 套材 -->
-  <section id="nest">
-    <h2><span class="num">7</span>套材三件套</h2>
-    <p><b>矩形套材（NESTCUT）</b>、<b>异形套材（SHAPENEST）</b>、<b>分割排版（IRNEST）</b>：都是「框零件 → 选大板 → 自动排版算利用率」，零件尺寸 1:1 原样，不缩放、不取整、不改数据。</p>
-    <ol>
-      <li>点磁贴弹页面 → 「选择对象」→ 框选所有零件 → 弹回。</li>
-      <li>点「去框选零件 / 去图上框选大板」→ 回图纸选大板，或直接在窗口填宽高。</li>
-      <li>填套数 → 「确认 / 用上面的尺寸，开始排版」→ 看利用率和排版预览。</li>
-      <li>点「画到图纸上 / 立刻排到大板上」才写入图纸，原位保留零件副本，Ctrl+Z 可撤销。</li>
-    </ol>
-    <div class="ok"><b>数据红线：</b>零件尺寸、锯缝、落位精度一律按实际值算，程序不会为了「放得下」偷偷缩放零件。真放不下会如实报「放不下 N 个 + 实测尺寸」。</div>
-  </section>
-
-  <!-- ⑧ MCP -->
-  <section id="mcp">
-    <h2><span class="num">8</span>AI 驱动 CAD（MCP）</h2>
-    <p>通过标准 MCP 协议让 AI 助手直接操作 AutoCAD——绘图、标注、图块、图层、查询测量、批量打印等 170 多项工具。</p>
-    <ol>
-      <li>点面板左侧「外部链接」图标，打开 MCP 面板。</li>
-      <li>确认已加载 MCP 核心（<code>CadMcpCore.dll</code>），点「启动服务」。</li>
-      <li>在 AI 助手侧配置 MCP 地址为 <code>http://127.0.0.1:8110/mcp</code>，连接成功后即可用自然语言让 AI 操作 CAD。</li>
-    </ol>
-    <div class="note"><b>安全：</b>有会话令牌、权限分类、危险关键字拦截等多层防护。删除、另存这类不可逆操作会要求先确认；查状态、读数据可直接执行。</div>
-  </section>
-
-  <!-- ⑨ 试用与激活 -->
-  <section id="license">
-    <h2><span class="num">9</span>每周签到</h2>
-    <p>CadPanel <b>全部工具免费使用，不需要注册码</b>。唯一的小要求：每周逛一次我们的主页（停留 3 秒即可），让作者知道你还在用它。</p>
-    <h3>怎么签到？</h3>
-    <ol>
-      <li>打开 CAD 顶部菜单「<b>CadPanel → 注册与激活</b>」。</li>
-      <li>点「<b>打开主页 ↗</b>」按钮，浏览器会自动打开我们的主页。</li>
-      <li>停留 <b>3 秒</b>以上就算签到成功，每周一次即可。</li>
-    </ol>
-    <h3>忘了签会怎样？</h3>
-    <p>CAD 启动时会自动检查：本周还没签到会<b>弹窗提醒</b>你，功能不受影响，逛完主页点「重新检查」提示即消失。</p>
-    <h3>换了电脑或浏览器？</h3>
-    <p>不用任何操作——再从 CAD 点一次「打开主页」按钮，签到身份会自动带到新浏览器里。</p>
-  </section>
-
-  <!-- ⑩ FAQ -->
-  <section id="faq">
-    <h2><span class="num">10</span>常见问题</h2>
-    <h3>点了磁贴没反应？</h3>
-    <p>多半是旧版插件还在 CAD 内存里。<b>关掉 CAD 重开</b>，重新加载新版 dll 再点。改过 dll 不重启CAD，加载的还是旧界面。</p>
-    <h3>插件命令输进去没反应？</h3>
-    <p>插件不用手动 NETLOAD：在面板里点一下对应磁贴就会加载。命令名看磁贴括号里的字母（如批量打印是 <code>BPPDF</code>）。如果连主程序菜单/面板都没出来，重启 CAD 后输 <code>PCAD</code> 验证，必要时重新运行一次安装程序。</p>
-    <h3>安装程序说没找到 AutoCAD？</h3>
-    <p>先把要安装的那个 CAD 版本启动一次，让它写注册表，再重跑安装程序。若装在默认 bundle 位置不需要管理员权限。</p>
-    <h3>改了 dll 提示文件被占用 / MSB3027？</h3>
-    <p>CAD 正加载着这个 dll 会锁文件。关 CAD 再编译；编译后核对发布目录 dll 的时间戳，确认真的替换进去了。</p>
-    <h3>批量打印出了几百页垃圾 PDF？</h3>
-    <p>框到目录表 / 材料表了，密密麻麻的小格子被当成图框。删掉输出，只框真正的图框外框线重打。</p>
-    <h3>图库缩略图第一次很慢？</h3>
-    <p>首次生成有两级缓存，之后重启秒出，属正常。</p>
-  </section>
-
-  <div style="text-align:center;margin-top:26px">
-    <a class="dl-btn" href="../Resources/CadPanelSetup.exe?v=fix202612251845">⬇ 下载 CadPanel <span style="padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px;font-weight:700">v1.1.1</span></a>
   </div>
-  <div class="foot">CadPanel · AutoCAD 效率工具箱　|　<a href="found.html" style="color:#9ca3af">返回发现页</a></div>
+
+  <!-- 常见问题 -->
+  <div style="margin-top:28px">
+    <div class="sec-head"><h2>常见问题</h2></div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>装完了，打开 CAD 没看到 CadPanel 菜单？</summary>
+        <p>① 确认装完彻底关掉 CAD 再重开；② 安装时「选择 AutoCAD 版本」页是否勾选了当前这个版本（默认全不勾，必须自己勾）；③ 还没出来就在命令行输 <code>PCAD</code>，或在 Windows 应用列表里确认 CadPanel 已安装，重跑一次安装包补勾对应版本。</p>
+      </details>
+      <details class="faq">
+        <summary>点面板上的插件磁贴没反应？</summary>
+        <p>先点一下看是否弹出了窗口（窗口可能在屏幕边缘或被 CAD 挡住）。若刚替换过插件文件，旧 dll 还在 CAD 内存里，<b>关掉 CAD 重开</b>即可。正常安装后不需要手动输 <code>NETLOAD</code>。</p>
+      </details>
+      <details class="faq">
+        <summary>批量打印打出几百页小格子 PDF？</summary>
+        <p>框选时把目录表、材料表框进去了，密集表格线被识别成了图框。只框建筑/装饰图框的最外侧边框线重打即可。</p>
+      </details>
+      <details class="faq">
+        <summary>图库第一次生成缩略图比较慢？</summary>
+        <p>首次需要读取 DWG 生成缩略图并缓存，生成过一次后再次打开面板就会很快，属正常现象。</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- 版本与更新 -->
+  <div class="ver-card" id="versions">
+    <div class="ver-card-title">版本与下载</div>
+    <div class="ver-list">
+      <div class="ver-item">
+        <b>v1.1.1</b>
+        <div class="v-desc">最新正式版：新增「视口整体缩放」；优化自动升级（自动等 CAD 退出再安装、装完提示成功、临时安装包用完自动删除）。</div>
+        <a class="v-btn" href="../Resources/CadPanelSetup.exe?v=fix202612251845">下载 v1.1.1</a>
+      </div>
+      <div class="ver-item">
+        <b>v1.0.0</b>
+        <div class="v-desc">首个正式版（历史版本，无视口缩放）：支持每周签到、自动检查更新、安装可选 AutoCAD 版本。</div>
+        <a class="v-btn" href="../Resources/CadPanelSetup_v1.0.0.exe?v=fix202612251845">下载 v1.0.0</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">CadPanel · AutoCAD 效率工具箱　|　<a href="found.html">返回发现页</a></div>
 </div>
+
 <script>
 function openBuy(){document.getElementById('buyMask').classList.add('open')}
 function simPay(){closeBuy()}
 function closeBuy(){document.getElementById('buyMask').classList.remove('open')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBuy()});
+
+(function(){
+  var curCat = 'all';
+  var btns = document.querySelectorAll('.cat-btn');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.fn-card'));
+  var kw = document.getElementById('kw');
+  function apply(){
+    var q = (kw.value || '').toLowerCase().trim();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = (curCat === 'all' || c.getAttribute('data-cat') === curCat);
+      var okKw = (!q || c.textContent.toLowerCase().indexOf(q) >= 0);
+      var show = okCat && okKw;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    document.getElementById('noResult').style.display = shown === 0 ? 'block' : 'none';
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      curCat = b.getAttribute('data-cat');
+      apply();
+    });
+  });
+  kw.addEventListener('input', apply);
+})();
 </script>
+
 <div class="buy-mask" id="buyMask" onclick="if(event.target===this)closeBuy()">
   <div class="buy-dlg">
     <button class="close" type="button" onclick="closeBuy()" aria-label="关闭">×</button>
     <h3>打赏作者</h3>
     <div class="qr-box"><img src="donate-qr.svg" alt="打赏二维码" draggable="false"></div>
-    <div class="qr-cap">扫一扫试试 😜</div>
-    <button class="buy-sim" type="button" onclick="simPay()">免费获取注册码</button>
-    <div class="tips">不打赏也能一直使用。</div>
+    <div class="qr-cap">扫一扫支持一下 😜</div>
+    <button class="buy-sim" type="button" onclick="simPay()">继续免费使用</button>
+    <div class="tips">不打赏也能一直免费使用全部功能。</div>
   </div>
 </div>
 </body>
