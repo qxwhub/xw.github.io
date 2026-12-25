@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "note": "新增「视口整体缩放(VPSCALE)」，布局视口与图元可一起等比缩放；支持自动升级提醒",
+  "version": "1.1.1",
+  "note": "优化自动升级流程，安装更顺畅",
   "download": "https://qxwhub.github.io/xw.github.io/Resources/CadPanelSetup.exe",
-  "sha256": "b84685ffed61d8bf94396bc04288b6e0811cbfecdb60ecd3aee0e93ad98ca661"
+  "sha256": "19dd72f7097e24f88991df0dea12389049edaec6a20039235d0d87c32e13dfc8"
 }
