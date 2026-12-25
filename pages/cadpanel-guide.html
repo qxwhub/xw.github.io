@@ -26,6 +26,12 @@
     .hero .cta a.main:hover{transform:translateY(-1px)}
     .dl-main{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:37px;box-sizing:border-box;line-height:1;font-size:13px;font-weight:600;text-decoration:none;padding:0 18px;border:0;border-radius:10px;cursor:pointer;background:#fff;color:#4f46e5;font-family:inherit}
     .dl-main:hover{transform:translateY(-1px)}
+    .ver-tag{display:inline-block;margin-left:2px;padding:2px 7px;border-radius:999px;background:rgba(79,70,229,.10);color:#4f46e5;font-size:11px;font-weight:700;letter-spacing:.2px}
+    .hist{background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:14px;padding:10px 16px;margin-bottom:14px;box-shadow:0 6px 24px rgba(29,29,31,.05);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .hist b{font-size:13px;color:#111827}
+    .hist .hitem{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#6b7280}
+    .hist .hitem a{display:inline-block;padding:3px 10px;border-radius:7px;background:#eef2ff;color:#4f46e5;font-weight:600;text-decoration:none;font-size:11.5px}
+    .hist .hitem a:hover{background:#e0e7ff}
 
     /* 注册激活演示 */
     .act{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(29,29,31,.06);border-radius:14px;padding:13px 16px 12px;margin-bottom:14px;box-shadow:0 10px 34px rgba(29,29,31,.07);scroll-margin-top:70px}
@@ -184,7 +190,7 @@
   <div class="head-row">
     <p>从安装到上手，讲清 CadPanel 怎么装、怎么开、每个插件怎么用。</p>
     <div class="cta">
-      <a class="dl-main" href="../Resources/CadPanelSetup.exe">⬇ 下载 CadPanel</a>
+      <a class="dl-main" href="../Resources/CadPanelSetup.exe">⬇ 下载 CadPanel <span class="ver-tag">v1.1.0</span></a>
     </div>
   </div>
 </div>
@@ -196,6 +202,10 @@
       <div class="desc">免费使用全部工具，无需注册码——每周从 CAD「<b>CadPanel → 注册与激活</b>」窗口点「打开主页」，停留 3 秒即完成本周签到</div>
       <button class="buy-btn" type="button" onclick="openBuy()">打赏作者</button>
     </div>
+  </div>
+  <div class="hist">
+    <b>历史版本</b>
+    <span class="hitem">v1.0.0（2026-12-11，不含视口整体缩放）<a href="../Resources/CadPanelSetup_v1.0.0.exe">下载安装版</a></span>
   </div>
   <div class="toc">
     <b>目录 · 点标题直接跳</b>
@@ -461,7 +471,7 @@
   </section>
 
   <div style="text-align:center;margin-top:26px">
-    <a class="dl-btn" href="../Resources/CadPanelSetup.exe">⬇ 下载 CadPanel</a>
+    <a class="dl-btn" href="../Resources/CadPanelSetup.exe">⬇ 下载 CadPanel <span style="padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px;font-weight:700">v1.1.0</span></a>
   </div>
   <div class="foot">CadPanel · AutoCAD 效率工具箱　|　<a href="found.html" style="color:#9ca3af">返回发现页</a></div>
 </div>
